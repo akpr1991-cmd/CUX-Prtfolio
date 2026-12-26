@@ -366,28 +366,32 @@ textarea.input { min-height: 90px; resize: vertical; }
   .ak-cover[data-locked="yes"] .ak-img { filter: blur(14px) saturate(0.55); transform: scale(1.06); }
   .ak-monogram { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-sm); flex: none; background: color-mix(in srgb, var(--color-accent) 22%, transparent); color: var(--color-accent-100); font-size: 11px; }
   .ak-aura > *:not(img) { position: absolute; inset: 0; }
-  .ak-shot .ak-overlay { opacity: 0; transition: opacity .4s cubic-bezier(.22,.61,.36,1); }
-  .ak-shot:hover .ak-overlay, .ak-shot:focus-within .ak-overlay, [data-cover="typographic"] .ak-overlay { opacity: 1; }
-  .ak-shot .ak-ov-item { transform: translateY(14px); transition: transform .45s cubic-bezier(.22,.61,.36,1); }
-  .ak-shot:hover .ak-ov-item, .ak-shot:focus-within .ak-ov-item, [data-cover="typographic"] .ak-ov-item { transform: none; }
-  .ak-shot .ak-ov-item:nth-child(2) { transition-delay: .04s; }
-  .ak-shot .ak-ov-item:nth-child(3) { transition-delay: .08s; }
-  .ak-shot .ak-ov-item:nth-child(4) { transition-delay: .12s; }
-  .ak-shot .ak-ov-item:nth-child(5) { transition-delay: .16s; }
-  .ak-shot .ak-img { transition: transform .6s cubic-bezier(.22,.61,.36,1); }
-  .ak-shot:hover .ak-img { transform: scale(1.03); }
   .ak-img { background: color-mix(in srgb, var(--color-surface) 60%, transparent); font-size: 12px; color: color-mix(in srgb, var(--color-text) 45%, transparent); }
-  .ak-shot .ak-rest { transition: opacity .35s ease; }
-  .ak-shot:hover .ak-rest, .ak-shot:focus-within .ak-rest, [data-cover="typographic"] .ak-rest { opacity: 0; }
   @media (max-width: 860px) { .ak-grid { grid-template-columns: 1fr !important; } }
-  @media (max-width: 720px) { .ak-shot .ak-overlay { opacity: 1; } .ak-shot .ak-ov-item { transform: none; } .ak-shot .ak-rest { opacity: 0; } }
   .ak-step { transition: transform .35s cubic-bezier(.22,.61,.36,1), border-color .35s ease, background .35s ease; }
   .ak-step:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--color-accent) 46%, transparent); background: color-mix(in srgb, var(--color-surface) 74%, transparent); }
-  #extras .ak-img { transition: transform .5s cubic-bezier(.22,.61,.36,1), opacity .3s ease; }
-  #extras a:hover .ak-img { transform: scale(1.03); opacity: .88; }
   .ak-domain { transition: border-color .3s ease, color .3s ease, background .3s ease; }
   .ak-domain:hover { border-color: color-mix(in srgb, var(--color-accent) 55%, transparent); color: var(--color-accent-100); background: color-mix(in srgb, var(--color-accent) 12%, transparent); }
-  @media (max-width: 720px) { .ak-collection-grid { grid-template-columns: 1fr !important; gap: 22px !important; } }
+  .ak-main-btn, .ak-main-btn:hover { background: var(--color-accent); color: var(--color-bg); text-decoration: none; }
+  .ak-main-btn:hover { background: var(--color-accent-300); }
+  .ak-impact { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+  @media (max-width: 860px) { .ak-impact { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* case-study cards: cover on top, details always visible */
+  .ak-grid > article, .ak-grid article { min-width: 0; }
+  .ak-case { height: 100%; display: flex; flex-direction: column; border-radius: var(--radius-lg); overflow: hidden;
+    border: 1px solid var(--color-divider); background: color-mix(in srgb, var(--color-surface) 46%, transparent); }
+  .ak-case .ak-cover { position: relative; aspect-ratio: 16/9; overflow: hidden; background: var(--color-neutral-800); }
+  .ak-case-body { flex: 1; display: flex; flex-direction: column; gap: 11px; padding: 20px 22px 22px; }
+  .ak-case-org { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent); }
+  .ak-case-line { font-size: 14px; line-height: 1.5; margin: 0; }
+  .ak-case-line b { font-weight: 500; color: var(--color-accent-300); margin-right: 4px; }
+  .ak-feature { display: flex; flex-direction: column; gap: 14px; padding: 32px 36px; border-radius: var(--radius-lg);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent); background: color-mix(in srgb, var(--color-surface) 70%, transparent); }
+  .ak-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 36px; margin: 10px 0 0; }
+  .ak-facts dt { font-size: 13px; color: var(--color-accent-300); margin-bottom: 4px; }
+  .ak-facts dd { margin: 0; font-size: 15px; line-height: 1.55; color: color-mix(in srgb, var(--color-text) 80%, transparent); }
+  @media (max-width: 720px) { .ak-facts { grid-template-columns: 1fr; } .ak-feature { padding: 24px 20px; } }
+  section[id] { scroll-margin-top: 64px; }
   .ak-step .ak-step-glow { transition: opacity .35s ease; }
   .ak-step:hover .ak-step-glow { opacity: 1; }
   @media (max-width: 1080px) {
@@ -481,7 +485,7 @@ textarea.input { min-height: 90px; resize: vertical; }
   .ak-help-row::-webkit-scrollbar-track { background: color-mix(in srgb, var(--color-text) 8%, transparent); border-radius: 999px; }
   .ak-help-row::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--color-accent) 45%, transparent); border-radius: 999px; }
   .ak-help { position: relative; scroll-snap-align: start;
-    display: flex; flex-direction: column; gap: 18px;
+    display: flex; flex-direction: column; gap: 14px;
     padding: 24px 22px 26px; border-radius: var(--radius-md);
     border: 1px solid var(--color-divider);
     background: color-mix(in srgb, var(--color-surface) 46%, transparent);
@@ -503,9 +507,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 
   /* ── responsive ─────────────────────────────────────────────── */
   img, svg, canvas { max-width: 100%; }
-  @media (max-width: 1080px) {
-    .ak-cert { position: static !important; margin: 6px 0 0; width: 88px !important; height: 78px !important; transform: rotate(-6deg); }
-  }
+  @media (max-width: 560px) { .ak-cert { width: 60px !important; height: 54px !important; } }
   @media (max-width: 900px) {
     .ak-nav { gap: 14px !important; font-size: 13px !important; }
   }
@@ -513,6 +515,7 @@ textarea.input { min-height: 90px; resize: vertical; }
     main > section, main > sc-if > section, main > div, #work > div, #work > .ak-grid,
     #contact > div, header > div, footer { padding-left: 20px !important; padding-right: 20px !important; }
     main > section, main > sc-if > section { padding-top: 48px !important; }
+    #work, #contact { padding-left: 0 !important; padding-right: 0 !important; }
     .ak-hero { padding-top: 24px !important; padding-bottom: 40px !important; }
     .ak-help-row { padding-left: 20px; padding-right: 20px; margin-left: -20px; margin-right: -20px; scroll-padding-left: 20px; }
     .ak-help { padding: 20px 18px 22px; gap: 15px; }
@@ -522,12 +525,6 @@ textarea.input { min-height: 90px; resize: vertical; }
   @media (max-width: 720px) {
     header > div { flex-wrap: wrap; height: auto !important; gap: 10px 14px !important; padding-top: 12px !important; padding-bottom: 12px !important; }
     .ak-nav { flex: 1 0 100%; justify-content: flex-start !important; gap: 16px !important; }
-    /* case-study cards stack: cover above, details in normal flow */
-    .ak-shot { aspect-ratio: auto !important; overflow: visible !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; }
-    .ak-cover { position: relative !important; inset: auto !important; aspect-ratio: 16/10; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
-    .ak-rest { display: none !important; }
-    .ak-overlay { position: relative !important; inset: auto !important; background: none !important; padding: 16px 2px 0 !important; gap: 9px !important; }
-    .ak-overlay h3 { font-size: 19px !important; }
     .ak-aura { height: 320px; aspect-ratio: auto !important; overflow: hidden; display: flex; align-items: center; }
   }
   @media (max-width: 560px) {
@@ -581,8 +578,8 @@ textarea.input { min-height: 90px; resize: vertical; }
         <svg class="ak-sound-ico" width="17" height="17" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M155.51,24.81a8,8,0,0,0-8.42.88L77.25,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H77.25l69.84,54.31A8,8,0,0,0,160,224V32A8,8,0,0,0,155.51,24.81ZM32,96H72v64H32ZM144,207.64,88,164.09V91.91l56-43.55Zm54-106.3a40,40,0,0,1,0,53.32,8,8,0,0,1-12-10.58,24,24,0,0,0,0-32.16,8,8,0,1,1,12-10.58Z"></path></svg>
       </button>
       <nav aria-label="Primary" class="ak-nav" style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:20px;font-size:14px">
-        <a href="#help" data-tip="What I get brought in for" data-tip-pos="below" style="color:color-mix(in srgb, var(--color-text) 66%, transparent)">How I help</a>
         <a href="#work" data-tip="Four case studies" data-tip-pos="below" style="color:color-mix(in srgb, var(--color-text) 66%, transparent)">Work</a>
+        <a href="#how" data-tip="Four steps, starting with research" data-tip-pos="below" style="color:color-mix(in srgb, var(--color-text) 66%, transparent)">How I work</a>
         <a href="#now" data-tip="What I'm working on" data-tip-pos="below" style="color:color-mix(in srgb, var(--color-text) 66%, transparent)">Right Now</a>
         <a href="#contact" data-tip="Email, LinkedIn, résumé" data-tip-pos="below" style="color:color-mix(in srgb, var(--color-text) 66%, transparent)">Say hello</a>
       </nav>
@@ -595,15 +592,19 @@ textarea.input { min-height: 90px; resize: vertical; }
       <span style="width:86px;height:86px;border-radius:50%;overflow:hidden;flex:none;box-shadow:var(--shadow-sm);display:block">
         
       <img class="ak-img" src="images/headshot.jpg" alt="Ashish Kapoor" style="width:100%;height:100%;object-fit:cover;display:block"></span>
-      <span style="font-size:15px;color:color-mix(in srgb, var(--color-text) 58%, transparent);line-height:1.5">Lead CUX Designer at Evalueserve<br>Gurugram, India · Open to conversations</span>
+      <span style="font-size:15px;color:color-mix(in srgb, var(--color-text) 58%, transparent);line-height:1.5">Lead Product Designer at Evalueserve<br>Gurugram, India · Open to conversations</span>
+      <img src="uploads/pasted-1787419133851-0.png" alt="HFI Certified User Experience Analyst (CXA) badge" class="ak-cert" style="width:92px;height:82px;object-fit:contain;flex:none;margin-left:auto;transform:rotate(-6deg);filter:drop-shadow(0 8px 22px rgba(0,0,0,.55))">
     </div>
     <h1 data-reveal="" class="ak-h1" style="font-size: clamp(28px,3.4vw,40px); line-height: 1.15; letter-spacing: -0.03em; margin: 0 0 20px; max-width: 24ch; text-wrap: pretty; font-weight: 400">Hey, I'm Ashish Kapoor.<br>I design enterprise software that people use all day.</h1>
     <div data-reveal="" class="ak-lede" style="max-width: 60ch; display: flex; flex-direction: column; gap: 12px; font-size: 16px; color: color-mix(in srgb, var(--color-text) 80%, transparent)">
-      <p style="margin:0;text-wrap:pretty"><span data-path-to-node="6,0"></span></p><p data-path-to-node="4,0" style="margin:0;text-wrap:pretty"><b data-path-to-node="4,0" data-index-in-node="0">HFI Certified Experience Analyst</b> and Enterprise UX Lead with 12+ years scaling products across <b data-path-to-node="4,0" data-index-in-node="97">FinTech, EdTech, and complex data systems</b>. Currently CUX Lead at Evalueserve, leading multiple countries design team building scalable design systems and AI-driven workflows.</p><p data-path-to-node="4,1" style="margin:0;text-wrap:pretty">I embed with users to map real workflows and design minimal interfaces that eliminate manual work. When AI is involved, I design for trust, making source data, confidence levels, and human control crystal clear.</p><span data-path-to-node="6,1"><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><source-footnote _nghost-ng-c2584201272="" class="ng-star-inserted"><sup _ngcontent-ng-c2584201272="" class="superscript"><!----></sup></source-footnote><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></span><span data-path-to-node="6,3"><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><source-footnote _nghost-ng-c2584201272="" class="ng-star-inserted"><sup _ngcontent-ng-c2584201272="" class="superscript"><!----></sup></source-footnote><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></span><span data-path-to-node="6,5"><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><source-footnote _nghost-ng-c2584201272="" class="ng-star-inserted"><sup _ngcontent-ng-c2584201272="" class="superscript"><!----></sup></source-footnote><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></span><span data-path-to-node="6,7"><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><source-footnote _nghost-ng-c2584201272="" class="ng-star-inserted"><sup _ngcontent-ng-c2584201272="" class="superscript"><!----></sup></source-footnote><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----><!----></span><sources-carousel-inline ng-version="0.0.0-PLACEHOLDER" _nghost-ng-c1337200219=""></sources-carousel-inline><p></p>
-      
+      <p style="margin:0;text-wrap:pretty"><b>HFI Certified Experience Architect™</b> with 13 years in enterprise UX. I study how people really work, then design simple products around it.</p>
     </div>
     <div data-reveal="" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px">
-      <a class="btn btn-primary" href="uploads/Ashish_Kapoor_UX2026PDF.pdf" download="Ashish_Kapoor_UX2026.pdf" data-tip="PDF, downloads to your device" style="text-decoration:none">
+      <a class="btn btn-primary ak-main-btn" href="#work">
+        View my work
+        <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"></path></svg>
+      </a>
+      <a class="btn btn-secondary" href="uploads/Ashish_Kapoor_UX2026PDF.pdf" download="Ashish_Kapoor_Resume.pdf" data-tip="PDF, downloads to your device" style="text-decoration:none">
         <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-40.49-71.51a8,8,0,0,1,0,11.31l-26.34,26.35a8,8,0,0,1-11.32,0L95.51,155.8a8,8,0,0,1,11.31-11.31L120,157.67V112a8,8,0,0,1,16,0v45.67l13.17-13.18A8,8,0,0,1,159.51,144.49Z"></path></svg>
         Download my résumé
       </a>
@@ -622,131 +623,93 @@ textarea.input { min-height: 90px; resize: vertical; }
      
      <x-import component-from-global-scope="AuraHeader" from="./aura-header.jsx" height="{{ 420 }}" audio-src="{{ introAudio }}" hint-size="100%,420px"></x-import>
    </div>
-  <img src="uploads/pasted-1787419133851-0.png" alt="HFI Certified User Experience Analyst (CXA)" width="104" height="104" class="ak-cert" style="position:absolute;top:473px;left:513px;z-index:2;width:108px;height:96px;object-fit:contain;transform:rotate(-9deg);filter:drop-shadow(0 8px 22px rgba(0,0,0,.55))"></section>
-
-  <div style="max-width:940px;margin:0 auto;padding:0 32px"><div style="height:1px;background:linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent)"></div></div>
-
-  <section id="help" style="max-width:1180px;margin:0 auto;padding:64px 32px 0">
-    <div style="max-width:940px">
-      <h2 data-reveal="" style="font-size:13px;letter-spacing:0.14em;text-transform:uppercase;margin:0 0 12px;color:var(--color-accent)">How I can help</h2>
-      <p data-reveal="" style="max-width:56ch;font-size:17px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 72%, transparent);margin:0;text-wrap:pretty">Four things teams usually bring me in for. Most engagements are some mix of the first two.</p>
-    </div>
-    <div class="ak-help-row" tabindex="0" role="group" aria-label="How I can help, scrollable">
-        <article class="ak-help" style="--i:0">
-          <span class="ak-help-num">01<span style="opacity:.42"> / 04</span></span>
-          <span class="ak-help-ico"><svg width="46" height="46" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"></path></svg></span>
-          <div style="min-width:0;display:flex;flex-direction:column;gap:14px">
-            <h3 class="ak-help-title">Find the real problem before drawing screens</h3>
-            <p class="ak-help-body">I shadow the people doing the work, map what they actually do, and redesign around the decisions they are paid to make.</p>
-          </div>
-        </article>
-        <article class="ak-help" style="--i:1">
-          <span class="ak-help-num">02<span style="opacity:.42"> / 04</span></span>
-          <span class="ak-help-ico"><svg width="46" height="46" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,40H136V24a8,8,0,0,0-16,0V40H40A16,16,0,0,0,24,56V176a16,16,0,0,0,16,16H79.36L57.75,219a8,8,0,0,0,12.5,10l29.19-36.49a15.71,15.71,0,0,0,.6-.85h56a15.71,15.71,0,0,0,.6.85L185.75,229a8,8,0,0,0,12.5-10l-21.61-27H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,136H40V56H216V176Z"></path></svg></span>
-          <div style="min-width:0;display:flex;flex-direction:column;gap:14px">
-            <h3 class="ak-help-title">Make dense, complex interfaces readable</h3>
-            <p class="ak-help-body">Heavy tables, long queues, deep hierarchies. I design so the screen tells you what to look at first.</p>
-          </div>
-        </article>
-        <article class="ak-help" style="--i:2">
-          <span class="ak-help-num">03<span style="opacity:.42"> / 04</span></span>
-          <span class="ak-help-ico"><svg width="46" height="46" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,144a15.78,15.78,0,0,1-10.42,14.94l-51.65,19-19,51.61a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88l51.65-19,19-51.61a15.92,15.92,0,0,1,29.88,0l19,51.65,51.61,19A15.78,15.78,0,0,1,208,144Z"></path></svg></span>
-          <div style="min-width:0;display:flex;flex-direction:column;gap:14px">
-            <h3 class="ak-help-title">Design AI features people will trust</h3>
-            <p class="ak-help-body">Sources, confidence, and human override made visible, so the model earns its place in the workflow instead of demanding it.</p>
-          </div>
-        </article>
-        <article class="ak-help" style="--i:3">
-          <span class="ak-help-num">04<span style="opacity:.42"> / 04</span></span>
-          <span class="ak-help-ico"><svg width="46" height="46" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,40H48A16,16,0,0,0,32,56v58.78c0,89.61,75.82,119.34,91,124.39a15.53,15.53,0,0,0,10,0c15.2-5.05,91-34.78,91-124.39V56A16,16,0,0,0,208,40Zm-32.7,78.2-56,56a8,8,0,0,1-11.3,0l-24-24a8,8,0,0,1,11.3-11.32L113.66,157.4l50.35-50.34a8,8,0,0,1,11.29,11.31Z"></path></svg></span>
-          <div style="min-width:0;display:flex;flex-direction:column;gap:14px">
-            <h3 class="ak-help-title">Settle arguments with evidence, not opinions</h3>
-            <p class="ak-help-body">HFI-certified research: usability testing, benchmarking, and adoption data that holds up in the review.</p>
-          </div>
-        </article>
-    </div>
   </section>
 
-  <section id="how" style="max-width:1180px;margin:0 auto;padding:56px 32px 0">
-    <h2 data-reveal="" style="font-size:13px;letter-spacing:0.14em;text-transform:uppercase;margin:0 0 18px;color:var(--color-accent)">How I work</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
-      <div data-reveal="" class="ak-step" style="position:relative;padding:18px 18px 20px;border-radius:var(--radius-md);border:1px solid var(--color-divider);background:color-mix(in srgb, var(--color-surface) 42%, transparent);overflow:hidden">
-        <span class="ak-step-glow" style="position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(140% 100% at 0% 0%, color-mix(in srgb, var(--color-accent) 20%, transparent) 0%, transparent 62%)"></span>
-        <span style="position:relative;display:block;font-family:var(--font-heading);color:var(--color-accent);font-size:12px;letter-spacing:0.12em;margin-bottom:12px">01</span>
-        <div style="position:relative;font-family:var(--font-heading);font-size:16px;line-height:1.3;margin-bottom:6px">I sit with the work first</div>
-        <div style="position:relative;font-size:14px;line-height:1.5;color:color-mix(in srgb, var(--color-text) 62%, transparent)">Shadowing sessions, workflow maps, and the real people have quietly built to survive the current tool.</div>
-      </div>
-      <div data-reveal="" class="ak-step" style="position:relative;padding:18px 18px 20px;border-radius:var(--radius-md);border:1px solid var(--color-divider);background:color-mix(in srgb, var(--color-surface) 42%, transparent);overflow:hidden">
-        <span class="ak-step-glow" style="position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(140% 100% at 0% 0%, color-mix(in srgb, var(--color-accent) 20%, transparent) 0%, transparent 62%)"></span>
-        <span style="position:relative;display:block;font-family:var(--font-heading);color:var(--color-accent);font-size:12px;letter-spacing:0.12em;margin-bottom:12px">02</span>
-        <div style="position:relative;font-family:var(--font-heading);font-size:16px;line-height:1.3;margin-bottom:6px">Then I frame the decision</div>
-        <div style="position:relative;font-size:14px;line-height:1.5;color:color-mix(in srgb, var(--color-text) 62%, transparent)">What is being judged, on what evidence, by whom. Enterprise UX is mostly decision design wearing a table.</div>
-      </div>
-      <div data-reveal="" class="ak-step" style="position:relative;padding:18px 18px 20px;border-radius:var(--radius-md);border:1px solid var(--color-divider);background:color-mix(in srgb, var(--color-surface) 42%, transparent);overflow:hidden">
-        <span class="ak-step-glow" style="position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(140% 100% at 0% 0%, color-mix(in srgb, var(--color-accent) 20%, transparent) 0%, transparent 62%)"></span>
-        <span style="position:relative;display:block;font-family:var(--font-heading);color:var(--color-accent);font-size:12px;letter-spacing:0.12em;margin-bottom:12px">03</span>
-        <div style="position:relative;font-family:var(--font-heading);font-size:16px;line-height:1.3;margin-bottom:6px">I prototype at real density</div>
-        <div style="position:relative;font-size:14px;line-height:1.5;color:color-mix(in srgb, var(--color-text) 62%, transparent)">Ten rows of dummy data proves nothing. I test with the volume and messiness of the real thing.</div>
-      </div>
-      <div data-reveal="" class="ak-step" style="position:relative;padding:18px 18px 20px;border-radius:var(--radius-md);border:1px solid var(--color-divider);background:color-mix(in srgb, var(--color-surface) 42%, transparent);overflow:hidden">
-        <span class="ak-step-glow" style="position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(140% 100% at 0% 0%, color-mix(in srgb, var(--color-accent) 20%, transparent) 0%, transparent 62%)"></span>
-        <span style="position:relative;display:block;font-family:var(--font-heading);color:var(--color-accent);font-size:12px;letter-spacing:0.12em;margin-bottom:12px">04</span>
-        <div style="position:relative;font-family:var(--font-heading);font-size:16px;line-height:1.3;margin-bottom:6px">Ship, then watch the usage</div>
-        <div style="position:relative;font-size:14px;line-height:1.5;color:color-mix(in srgb, var(--color-text) 62%, transparent)">Adoption data decides the next iteration, not the loudest opinion in the review.</div>
-      </div>
-    </div>
-  </section>
 
-  <section id="collection" style="max-width:1180px;margin:72px auto 0;padding:0 32px">
-    <div data-reveal="" style="position:relative;overflow:hidden;border-radius:var(--radius-lg);border:1px solid var(--color-divider);background:color-mix(in srgb, var(--color-surface) 38%, transparent);padding:44px 40px">
+  <section id="impact" aria-labelledby="impact-title" style="max-width:1180px;margin:0 auto;padding:0 32px">
+    <div data-reveal="" style="position:relative;overflow:hidden;border-radius:var(--radius-lg);border:1px solid var(--color-divider);background:color-mix(in srgb, var(--color-surface) 38%, transparent);padding:32px 36px">
       <span style="position:absolute;inset:-40% -10% auto auto;width:520px;height:520px;border-radius:50%;pointer-events:none;background:radial-gradient(circle, color-mix(in srgb, var(--color-accent) 26%, transparent) 0%, transparent 68%);filter:blur(60px)"></span>
-      <div class="ak-collection-grid" style="position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:36px;align-items:center">
+      <h2 id="impact-title" style="position:relative;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;margin:0 0 20px;color:var(--color-accent)">Impact</h2>
+      <div class="ak-impact">
         <div>
-          <div style="font-family:var(--font-heading);font-size:clamp(46px,5vw,66px);line-height:1;letter-spacing:-0.04em;color:var(--color-accent)">30+</div>
-          <div style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:color-mix(in srgb, var(--color-text) 52%, transparent);margin-top:10px">Projects shipped</div>
+          <div style="font-family:var(--font-heading);font-size:clamp(32px,3.6vw,46px);line-height:1;letter-spacing:-0.04em;color:var(--color-accent);white-space:nowrap">~30%</div>
+          <div style="font-size:14px;line-height:1.45;color:color-mix(in srgb, var(--color-text) 72%, transparent);margin-top:10px;max-width:24ch">growth in active users after a Credit Risk redesign</div>
         </div>
         <div>
-          <p style="margin:0 0 18px;font-size:17px;line-height:1.6;max-width:56ch;color:color-mix(in srgb, var(--color-text) 82%, transparent);text-wrap:pretty">A curated collection of 30+ projects spanning FinTech, Risk &amp; Quant, Agentic AI, Data Analytics, EdTech, VR, and Enterprise Accelerators.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <div style="font-family:var(--font-heading);font-size:clamp(32px,3.6vw,46px);line-height:1;letter-spacing:-0.04em;color:var(--color-accent);white-space:nowrap">4 of 8</div>
+          <div style="font-size:14px;line-height:1.45;color:color-mix(in srgb, var(--color-text) 72%, transparent);margin-top:10px;max-width:24ch">client RFPs won with my UX strategy and prototypes</div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-heading);font-size:clamp(32px,3.6vw,46px);line-height:1;letter-spacing:-0.04em;color:var(--color-accent);white-space:nowrap">20</div>
+          <div style="font-size:14px;line-height:1.45;color:color-mix(in srgb, var(--color-text) 72%, transparent);margin-top:10px;max-width:24ch">analysts studied across two ethnographic studies</div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-heading);font-size:clamp(32px,3.6vw,46px);line-height:1;letter-spacing:-0.04em;color:var(--color-accent);white-space:nowrap">10+</div>
+          <div style="font-size:14px;line-height:1.45;color:color-mix(in srgb, var(--color-text) 72%, transparent);margin-top:10px;max-width:24ch">designers hired to build the UX team</div>
+        </div>
+      </div>
+      <div style="position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:26px">
         <sc-for list="{{ domains }}" as="d" hint-placeholder-count="7">
-          <span class="ak-domain" style="padding:9px 16px;border-radius:999px;border:1px solid var(--color-divider);font-size:14px;color:color-mix(in srgb, var(--color-text) 80%, transparent);background:color-mix(in srgb, var(--color-surface) 40%, transparent)">{{ d }}</span>
+          <span class="ak-domain" style="padding:6px 13px;border-radius:999px;border:1px solid var(--color-divider);font-size:13px;color:color-mix(in srgb, var(--color-text) 80%, transparent);background:color-mix(in srgb, var(--color-surface) 40%, transparent)">{{ d }}</span>
         </sc-for>
-          </div>
-        </div>
       </div>
     </div>
   </section>
 
   <section id="work" style="padding:64px 0 0">
-    <div style="max-width:940px;margin:0 auto;padding:0 32px 8px">
+    <div style="max-width:1180px;margin:0 auto;padding:0 32px 8px">
       <h2 data-reveal="" style="font-size:13px;letter-spacing:0.14em;text-transform:uppercase;margin:0 0 14px;color:var(--color-accent)">The work</h2>
-      <p data-reveal="" style="max-width:56ch;font-size:18px;color:color-mix(in srgb, var(--color-text) 72%, transparent);margin:0">Four projects I can talk about. Everything below is client-confidential, so each one opens with its own access code, ask me and I'll send you the one you need.</p>
+      <p data-reveal="" style="max-width:56ch;font-size:18px;color:color-mix(in srgb, var(--color-text) 72%, transparent);margin:0">Four case studies are client-confidential, so each opens with its own access code. <a href="#contact">Ask me</a> and I'll send you the one you need.</p>
     </div>
+
+    <!-- Open case study. Hidden until SHOW_SUPPLY_CHAIN is set to true, in the script near the end of this file. -->
+    <sc-if value="{{ showSupplyChain }}" hint-placeholder-val="{{ false }}">
+    <div class="ak-grid" style="max-width:1180px;margin:0 auto;padding:26px 32px 0">
+      <article class="ak-feature">
+        <span class="ak-case-org">Supply chain and planning · In progress · Open to read</span>
+        <h3 style="font-size:clamp(23px,2.6vw,30px);letter-spacing:-0.025em;margin:0;max-width:26ch;text-wrap:balance">Turning a heavy AI prototype into a product people can use</h3>
+        <dl class="ak-facts">
+          <div>
+            <dt>Problem</dt>
+            <dd>I was given an AI prototype covering supply, procurement, and sales and operations planning. It was heavy, unintuitive and hard to use.</dd>
+          </div>
+          <div>
+            <dt>My role</dt>
+            <dd>Lead Product Designer. I work directly with the business, from scratch, to understand what they need and learn the domain in depth.</dd>
+          </div>
+          <div>
+            <dt>Approach</dt>
+            <dd>Understand the domain and the work first, then simplify the prototype into something people can use.</dd>
+          </div>
+          <div>
+            <dt>Where it stands</dt>
+            <dd>In progress across all three modules. I will add results once there are some to share.</dd>
+          </div>
+        </dl>
+      </article>
+    </div>
+    </sc-if>
 
     <div class="ak-grid" style="max-width:1180px;margin:0 auto;padding:26px 32px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
     <sc-for list="{{ studies }}" as="s" hint-placeholder-count="4">
       <article>
-        <div data-reveal="" class="ak-cover-wrap" data-tip="Hover or focus for project details" data-tip-pos="below">
-          <div class="ak-shot" tabindex="0" role="group" aria-label="{{ s.title }}" style="position:relative;aspect-ratio:16/10;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-neutral-800);box-shadow:var(--shadow-sm)">
-            <div class="ak-cover" data-locked="{{ s.coverLocked }}" style="position:absolute;inset:0">
-              <img class="ak-img" src="{{ s.cover }}" alt="{{ s.title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
+        <div data-reveal="" class="ak-cover-wrap ak-case">
+            <div class="ak-cover" data-locked="{{ s.coverLocked }}">
+              <img class="ak-img" src="{{ s.cover }}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
             </div>
-
-            <div class="ak-rest" style="position:absolute;inset:auto 0 0 0;pointer-events:none;padding:22px 24px;background:linear-gradient(to top, rgba(5,5,10,.9) 0%, rgba(5,5,10,.45) 60%, transparent 100%)">
-              <h3 style="font-size:20px;letter-spacing:-0.02em;margin:0">{{ s.title }}</h3>
-            </div>
-
-            <div class="ak-overlay" style="position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:24px;background:linear-gradient(to top, rgba(5,5,10,.95) 0%, rgba(5,5,10,.8) 48%, rgba(5,5,10,.3) 100%)">
-              <span class="ak-ov-item" style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">{{ s.org }}</span>
-              <h3 class="ak-ov-item" style="font-size:22px;letter-spacing:-0.025em;margin:0;max-width:22ch">{{ s.title }}</h3>
-              <p class="ak-ov-item" style="font-size:14px;line-height:1.5;margin:0;color:color-mix(in srgb, var(--color-text) 82%, transparent);text-wrap:pretty">{{ s.summary }}</p>
-              <div class="ak-ov-item" style="display:flex;flex-wrap:wrap;gap:6px">
+            <div class="ak-case-body">
+              <span class="ak-case-org">{{ s.org }}</span>
+              <h3 style="font-size:21px;letter-spacing:-0.025em;margin:0">{{ s.title }}</h3>
+              <p style="font-size:14px;line-height:1.55;margin:0;color:color-mix(in srgb, var(--color-text) 82%, transparent);text-wrap:pretty">{{ s.summary }}</p>
+              <sc-if value="{{ s.hasRole }}" hint-placeholder-val="{{ false }}"><p class="ak-case-line"><b>My role</b> {{ s.role }}</p></sc-if>
+              <sc-if value="{{ s.hasResult }}" hint-placeholder-val="{{ false }}"><p class="ak-case-line"><b>Result</b> {{ s.result }}</p></sc-if>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
                 <sc-for list="{{ s.tags }}" as="t" hint-placeholder-count="3">
                   <span class="tag tag-outline">{{ t }}</span>
                 </sc-for>
               </div>
 
-              <div class="ak-ov-item" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;pointer-events:auto;margin-top:4px">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:auto;padding-top:6px">
                 <sc-if value="{{ s.unlocked }}" hint-placeholder-val="{{ true }}">
                   <a class="btn btn-primary" href="{{ s.href }}" target="_blank" rel="noopener" data-tip="Opens the case study PDF in a new tab" style="text-decoration:none;font-size:13px;padding:9px 16px">Open case study</a>
                   <button type="button" onClick="{{ s.onLock }}" aria-label="Lock this case study again" data-tip="Lock again" style="background:none;border:0;padding:6px;color:color-mix(in srgb, var(--color-text) 58%, transparent);font-size:12px;cursor:pointer;font-family:var(--font-body)">Lock</button>
@@ -770,38 +733,93 @@ textarea.input { min-height: 90px; resize: vertical; }
                   </sc-if>
                 </sc-if>
               </div>
-  </div></div></div></article></sc-for></div></section>
-
-  <sc-if value="{{ showOddsEnds }}" hint-placeholder-val="{{ true }}">
-  <section id="extras" style="max-width:1180px;margin:0 auto;padding:72px 32px 0">
-    <div style="max-width:940px;margin:0 auto;padding:0 0 26px">
-      <h2 data-reveal="" style="font-size:13px;letter-spacing:0.14em;text-transform:uppercase;margin:0 0 12px;color:var(--color-accent)">Odds and ends</h2>
-      <p data-reveal="" style="max-width:52ch;font-size:17px;color:color-mix(in srgb, var(--color-text) 68%, transparent);margin:0">Screens I can show without a code. Click one to open the PDF.</p>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px">
-      <sc-for list="{{ extras }}" as="x" hint-placeholder-count="3">
-      <figure data-reveal="" style="display:flex;flex-direction:column;gap:10px">
-        <div style="position:relative;aspect-ratio:4/3;border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-sm)">
-          <a href="{{ x.href }}" target="_blank" rel="noopener" aria-label="{{ x.ariaLabel }}" data-tip="Open PDF in a new tab" style="display:block;width:100%;height:100%"><img class="ak-img" src="{{ x.image }}" alt="{{ x.caption }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></a>
+            </div>
         </div>
-        <figcaption style="font-size:14px;color:color-mix(in srgb, var(--color-text) 62%, transparent)">{{ x.caption }}</figcaption>
-      </figure>
-      </sc-for>
+      </article>
+    </sc-for>
     </div>
   </section>
-  </sc-if>
 
+  <section id="how" style="max-width:1180px;margin:0 auto;padding:72px 32px 0">
+    <h2 data-reveal="" style="font-size:13px;letter-spacing:0.14em;text-transform:uppercase;margin:0 0 12px;color:var(--color-accent)">How I work</h2>
+    <p data-reveal="" style="max-width:62ch;font-size:17px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 72%, transparent);margin:0 0 24px;text-wrap:pretty">I start in the field. In two ethnographic studies, one in HR and one in financial services, I studied how 20 analysts really do their work.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+      <div data-reveal="" class="ak-step" style="position:relative;padding:18px 18px 20px;border-radius:var(--radius-md);border:1px solid var(--color-divider);background:color-mix(in srgb, var(--color-surface) 42%, transparent);overflow:hidden">
+        <span class="ak-step-glow" style="position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(140% 100% at 0% 0%, color-mix(in srgb, var(--color-accent) 20%, transparent) 0%, transparent 62%)"></span>
+        <span style="position:relative;display:block;font-family:var(--font-heading);color:var(--color-accent);font-size:12px;letter-spacing:0.12em;margin-bottom:12px">01</span>
+        <div style="position:relative;font-family:var(--font-heading);font-size:16px;line-height:1.3;margin-bottom:6px">I sit with the work first</div>
+        <div style="position:relative;font-size:14px;line-height:1.5;color:color-mix(in srgb, var(--color-text) 62%, transparent)">Shadowing sessions, workflow maps, and the workarounds people have quietly built to survive the current tool.</div>
+      </div>
+      <div data-reveal="" class="ak-step" style="position:relative;padding:18px 18px 20px;border-radius:var(--radius-md);border:1px solid var(--color-divider);background:color-mix(in srgb, var(--color-surface) 42%, transparent);overflow:hidden">
+        <span class="ak-step-glow" style="position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(140% 100% at 0% 0%, color-mix(in srgb, var(--color-accent) 20%, transparent) 0%, transparent 62%)"></span>
+        <span style="position:relative;display:block;font-family:var(--font-heading);color:var(--color-accent);font-size:12px;letter-spacing:0.12em;margin-bottom:12px">02</span>
+        <div style="position:relative;font-family:var(--font-heading);font-size:16px;line-height:1.3;margin-bottom:6px">Then I frame the decision</div>
+        <div style="position:relative;font-size:14px;line-height:1.5;color:color-mix(in srgb, var(--color-text) 62%, transparent)">What is being judged, on what evidence, by whom. Enterprise UX is mostly decision design wearing a table.</div>
+      </div>
+      <div data-reveal="" class="ak-step" style="position:relative;padding:18px 18px 20px;border-radius:var(--radius-md);border:1px solid var(--color-divider);background:color-mix(in srgb, var(--color-surface) 42%, transparent);overflow:hidden">
+        <span class="ak-step-glow" style="position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(140% 100% at 0% 0%, color-mix(in srgb, var(--color-accent) 20%, transparent) 0%, transparent 62%)"></span>
+        <span style="position:relative;display:block;font-family:var(--font-heading);color:var(--color-accent);font-size:12px;letter-spacing:0.12em;margin-bottom:12px">03</span>
+        <div style="position:relative;font-family:var(--font-heading);font-size:16px;line-height:1.3;margin-bottom:6px">I prototype at real density</div>
+        <div style="position:relative;font-size:14px;line-height:1.5;color:color-mix(in srgb, var(--color-text) 62%, transparent)">Ten rows of dummy data proves nothing. I test with the volume and messiness of the real thing.</div>
+      </div>
+      <div data-reveal="" class="ak-step" style="position:relative;padding:18px 18px 20px;border-radius:var(--radius-md);border:1px solid var(--color-divider);background:color-mix(in srgb, var(--color-surface) 42%, transparent);overflow:hidden">
+        <span class="ak-step-glow" style="position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(140% 100% at 0% 0%, color-mix(in srgb, var(--color-accent) 20%, transparent) 0%, transparent 62%)"></span>
+        <span style="position:relative;display:block;font-family:var(--font-heading);color:var(--color-accent);font-size:12px;letter-spacing:0.12em;margin-bottom:12px">04</span>
+        <div style="position:relative;font-family:var(--font-heading);font-size:16px;line-height:1.3;margin-bottom:6px">Ship, then watch the usage</div>
+        <div style="position:relative;font-size:14px;line-height:1.5;color:color-mix(in srgb, var(--color-text) 62%, transparent)">Adoption data decides the next iteration, not the loudest opinion in the review.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="help" style="max-width:1180px;margin:0 auto;padding:64px 32px 0">
+    <div style="max-width:940px">
+      <h2 data-reveal="" style="font-size:13px;letter-spacing:0.14em;text-transform:uppercase;margin:0 0 12px;color:var(--color-accent)">How I can help</h2>
+      <p data-reveal="" style="max-width:56ch;font-size:17px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 72%, transparent);margin:0;text-wrap:pretty">Four things teams usually bring me in for.</p>
+    </div>
+    <div class="ak-help-row" tabindex="0" role="group" aria-label="How I can help, scrollable">
+        <article class="ak-help" style="--i:0">
+          <span class="ak-help-num">01<span style="opacity:.42"> / 04</span></span>
+          <span class="ak-help-ico"><svg width="46" height="46" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"></path></svg></span>
+          <div style="min-width:0;display:flex;flex-direction:column;gap:14px">
+            <h3 class="ak-help-title">Find the real problem before drawing screens</h3>
+            <p class="ak-help-body">I map what people actually do, then redesign around it.</p>
+          </div>
+        </article>
+        <article class="ak-help" style="--i:1">
+          <span class="ak-help-num">02<span style="opacity:.42"> / 04</span></span>
+          <span class="ak-help-ico"><svg width="46" height="46" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,40H136V24a8,8,0,0,0-16,0V40H40A16,16,0,0,0,24,56V176a16,16,0,0,0,16,16H79.36L57.75,219a8,8,0,0,0,12.5,10l29.19-36.49a15.71,15.71,0,0,0,.6-.85h56a15.71,15.71,0,0,0,.6.85L185.75,229a8,8,0,0,0,12.5-10l-21.61-27H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,136H40V56H216V176Z"></path></svg></span>
+          <div style="min-width:0;display:flex;flex-direction:column;gap:14px">
+            <h3 class="ak-help-title">Make dense, complex interfaces readable</h3>
+            <p class="ak-help-body">The screen tells you what to look at first.</p>
+          </div>
+        </article>
+        <article class="ak-help" style="--i:2">
+          <span class="ak-help-num">03<span style="opacity:.42"> / 04</span></span>
+          <span class="ak-help-ico"><svg width="46" height="46" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,144a15.78,15.78,0,0,1-10.42,14.94l-51.65,19-19,51.61a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88l51.65-19,19-51.61a15.92,15.92,0,0,1,29.88,0l19,51.65,51.61,19A15.78,15.78,0,0,1,208,144Z"></path></svg></span>
+          <div style="min-width:0;display:flex;flex-direction:column;gap:14px">
+            <h3 class="ak-help-title">Design AI features people will trust</h3>
+            <p class="ak-help-body">Sources, confidence and human override, all visible.</p>
+          </div>
+        </article>
+        <article class="ak-help" style="--i:3">
+          <span class="ak-help-num">04<span style="opacity:.42"> / 04</span></span>
+          <span class="ak-help-ico"><svg width="46" height="46" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,40H48A16,16,0,0,0,32,56v58.78c0,89.61,75.82,119.34,91,124.39a15.53,15.53,0,0,0,10,0c15.2-5.05,91-34.78,91-124.39V56A16,16,0,0,0,208,40Zm-32.7,78.2-56,56a8,8,0,0,1-11.3,0l-24-24a8,8,0,0,1,11.3-11.32L113.66,157.4l50.35-50.34a8,8,0,0,1,11.29,11.31Z"></path></svg></span>
+          <div style="min-width:0;display:flex;flex-direction:column;gap:14px">
+            <h3 class="ak-help-title">Settle arguments with evidence, not opinions</h3>
+            <p class="ak-help-body">Usability testing, benchmarks and adoption data.</p>
+          </div>
+        </article>
+    </div>
+  </section>
 
   <sc-if value="{{ showNow }}" hint-placeholder-val="{{ true }}">
-  <section id="now" style="max-width:940px;margin:0 auto;padding:96px 32px 0">
+  <section id="now" style="max-width:940px;margin:0 auto;padding:72px 32px 0">
     <h2 data-reveal="" style="font-size:13px;letter-spacing:0.14em;text-transform:uppercase;margin:0 0 12px;color:var(--color-accent)">Right now</h2>
     <p data-reveal="" style="max-width:52ch;font-size:17px;color:color-mix(in srgb, var(--color-text) 68%, transparent);margin:0 0 30px">Beyond the case studies, my playground for ideas, experiments, and notes.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px">
       <div data-reveal="" class="card elev-sm"><span class="card-kicker">WHAT I'M EXPLORING</span><div class="card-title">AI review patterns</div><div class="card-body">Making complex AI workflows feel obvious.</div></div>
-      <div data-reveal="" class="card elev-sm"><span class="card-kicker">WHAT I'M READING</span><div class="card-title">To Sell is Human</div><div class="card-body">Because good UX doesn't just inform. It moves people.</div></div>
-      <div data-reveal="" class="card elev-sm"><span class="card-kicker">Tools I live in</span><div class="card-title">Figma . FigJam . Claude</div><div class="card-body">... and whatever helps turn an idea into something testable.</div></div>
+      <div data-reveal="" class="card elev-sm"><span class="card-kicker">Tools I live in</span><div class="card-title">Figma · Lovable · Claude</div><div class="card-body">... and whatever helps turn an idea into something testable.</div></div>
       <a href="playground.html" data-reveal="" class="card elev-sm" data-tip="Open my AI playground" style="display:block;text-decoration:none;color:#fff6fd;border-color:color-mix(in srgb, var(--color-accent-2) 70%, transparent);background:linear-gradient(150deg, #ff2fd0 0%, #a01bb4 55%, #4a1a7a 100%);box-shadow:0 10px 34px -20px color-mix(in srgb, var(--color-accent-2) 80%, transparent);transition:box-shadow .3s ease, transform .3s cubic-bezier(.22,.61,.36,1)" style-hover="box-shadow:0 18px 52px -18px color-mix(in srgb, var(--color-accent-2) 95%, transparent);transform:translateY(-4px)"><span class="card-kicker" style="color:color-mix(in srgb, #fff6fd 82%, transparent)">MY PLAYGROUND</span><div class="card-title" style="display:flex;align-items:center;gap:8px">AI x UX<svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" style="color:#fff6fd"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></div><div class="card-body" style="color:color-mix(in srgb, #fff6fd 78%, transparent)">Small experiments. Strange Ideas. Working Prototypes.</div></a>
-      <div data-reveal="" class="card elev-sm"><span class="card-kicker">Away from screens</span><div class="card-title">Photography</div><div class="card-body">Training myself to notice the details.</div></div>
       <div data-reveal="" class="card elev-sm"><span class="card-kicker">Happy to talk about</span><div class="card-title">Enterprise UX x AI trust</div><div class="card-body">Making AI feel powerful without making users feel powerless.</div></div>
     </div>
   </section>
@@ -812,7 +830,8 @@ textarea.input { min-height: 90px; resize: vertical; }
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;align-items:center">
         <div data-reveal="">
           <h2 style="font-size:clamp(24px,2.6vw,30px);letter-spacing:-0.03em;margin:0 0 8px">Say hello</h2>
-          <p style="font-size:15px;max-width:44ch;color:color-mix(in srgb, var(--color-text) 74%, transparent);margin:0">If you're hiring, building something in this space, or just want a code for one of the case studies, write to me. I answer everything.</p>
+          <p style="font-size:15px;max-width:44ch;color:color-mix(in srgb, var(--color-text) 74%, transparent);margin:0">If you're hiring, building something in this space, or want to read a case study, write to me. I answer everything.</p>
+          <a class="btn btn-primary ak-main-btn" href="mailto:a.kpr1991@gmail.com?subject=Case%20study%20access&amp;body=Hi%20Ashish%2C%0A%0AI%27d%20like%20to%20read%20this%20case%20study%3A%20" style="margin-top:18px">Request case study access</a>
         </div>
         <div data-reveal="" style="display:flex;flex-direction:column;gap:10px;font-size:14px">
           <a href="mailto:a.kpr1991@gmail.com" aria-label="Email a.kpr1991@gmail.com" data-tip="a.kpr1991@gmail.com" style="display:flex;align-items:center;gap:10px">
@@ -823,7 +842,7 @@ textarea.input { min-height: 90px; resize: vertical; }
             <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72A12,12,0,0,1,100,84Z"></path></svg>
             <span style="min-width:0;overflow-wrap:anywhere">linkedin.com/in/ashish-kapoor-~-hfi-certified-cxa™-18aa5a59</span>
           </a>
-          <a href="uploads/Ashish_Kapoor_UX2026PDF.pdf" download="Ashish_Kapoor_UX2026.pdf" data-tip="PDF, downloads to your device" style="display:flex;align-items:center;gap:10px">
+          <a href="uploads/Ashish_Kapoor_UX2026PDF.pdf" download="Ashish_Kapoor_Resume.pdf" data-tip="PDF, downloads to your device" style="display:flex;align-items:center;gap:10px">
             <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-40.49-71.51a8,8,0,0,1,0,11.31l-26.34,26.35a8,8,0,0,1-11.32,0L95.51,155.8a8,8,0,0,1,11.31-11.31L120,157.67V112a8,8,0,0,1,16,0v45.67l13.17-13.18A8,8,0,0,1,159.51,144.49Z"></path></svg>
             Download my résumé
           </a>
@@ -875,12 +894,6 @@ textarea.input { min-height: 90px; resize: vertical; }
     &quot;tsType&quot;: &quot;boolean&quot;,
     &quot;section&quot;: &quot;Case studies&quot;
   },
-  &quot;showOddsEnds&quot;: {
-    &quot;editor&quot;: &quot;boolean&quot;,
-    &quot;default&quot;: true,
-    &quot;tsType&quot;: &quot;boolean&quot;,
-    &quot;section&quot;: &quot;Sections&quot;
-  },
   &quot;showNow&quot;: {
     &quot;editor&quot;: &quot;boolean&quot;,
     &quot;default&quot;: true,
@@ -909,7 +922,6 @@ class Component extends DCLogic {
     let unlocked = {};
     try { unlocked = JSON.parse(localStorage.getItem("ak-portfolio-unlocked") || "{}"); } catch (e) {}
     this.setState({ list: window.CASE_STUDIES || [], unlocked });
-    this._extras = (window.EXTRAS || []).map((x) => ({ ...x, ariaLabel: x.caption + " — open PDF in a new tab" }));
     this._domains = window.DOMAINS || [];
     this.applyAccent();
     this.armCursor();
@@ -1028,7 +1040,8 @@ class Component extends DCLogic {
 
   async matches(entered, study) {
     const want = String(study.passwordHash || "").toLowerCase();
-    if (!want) return false;
+    // older EDIT-MY-PROJECTS.js files hold a plain `password` instead of a hash
+    if (!want) return !!study.password && entered.toLowerCase() === String(study.password).toLowerCase();
     const got = await this.sha256(entered);
     if (got === want) return true;
     return (await this.sha256(entered.toLowerCase())) === want;
@@ -1039,12 +1052,16 @@ class Component extends DCLogic {
   }
 
   renderVals() {
+    // Open supply chain case study: change false to true once Evalueserve has cleared the text.
+    const SHOW_SUPPLY_CHAIN = false;
     const blur = this.props.blurLockedCovers !== false;
     const studies = (this.state.list || []).map((s) => {
       const open = !!this.state.unlocked[s.slug];
       return {
         ...s,
         slotId: "v2-cover-" + s.slug,
+        hasRole: !!s.role,
+        hasResult: !!s.result,
         coverLocked: !open && blur ? "yes" : "no",
         unlocked: open,
         locked: !open,
@@ -1083,7 +1100,6 @@ class Component extends DCLogic {
     });
     return {
       studies,
-      extras: this._extras || [],
       domains: this._domains || [],
       introAudio: (window.INTRO_AUDIO || "audio/intro.wav"),
       showIntro: !this.state.entered,
@@ -1103,7 +1119,7 @@ class Component extends DCLogic {
       },
       rhythm: this.props.rhythm || "editorial",
       coverTreatment: this.props.coverTreatment || "bleed",
-      showOddsEnds: this.props.showOddsEnds !== false,
+      showSupplyChain: SHOW_SUPPLY_CHAIN,
       showNow: this.props.showNow !== false
     };
   }
