@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head>
+<head><script src="./_runtime/open-from-disk.js" data-key="48031b45-fd76-4fde-a865-e8f2bb9aab66"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
@@ -43,12 +43,12 @@
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 </style>
 </helmet>
-<div style="min-height:100vh;color:var(--color-text);font-family:var(--font-body);padding:40px 48px;display:flex;flex-direction:column;align-items:flex-start;gap:24px">
+<div style="min-height:100vh;color:var(--color-text);font-family:var(--font-body);padding:clamp(16px,3.5vw,40px) clamp(16px,4vw,48px);display:flex;flex-direction:column;align-items:flex-start;gap:clamp(14px,2.4vw,24px)">
 
-  <div style="width:824px;display:flex;flex-direction:column;gap:12px">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:24px">
+  <div style="width:min(824px,100%);display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
       <div style="display:flex;align-items:baseline;gap:16px">
-        <h1 style="font-family:var(--font-heading);font-weight:600;font-size:44px;line-height:1;letter-spacing:-0.03em;margin:0">COIL</h1>
+        <h1 style="font-family:var(--font-heading);font-weight:600;font-size:clamp(30px,7vw,44px);line-height:1;letter-spacing:-0.03em;margin:0">COIL</h1>
         <span style="font-family:var(--font-heading);font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">Endless grid</span>
       </div>
       <a href="playground.html" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-heading);font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;padding:9px 16px;border-radius:999px;border:1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);color:var(--color-accent);transition:background .25s ease, color .25s ease, border-color .25s ease" style-hover="background:var(--color-accent);border-color:var(--color-accent);color:var(--color-bg)"><svg width="13" height="13" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"></path></svg><span>Exit to playground</span></a>
@@ -59,7 +59,7 @@
     <div style="height:1px;background:var(--color-divider)"></div>
   </div>
 
-  <div style="width:824px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--color-divider);border:1px solid var(--color-divider);border-radius:12px;overflow:hidden;font-variant-numeric:tabular-nums">
+  <div style="width:min(824px,100%);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--color-divider);border:1px solid var(--color-divider);border-radius:12px;overflow:hidden;font-variant-numeric:tabular-nums">
     <div style="background:var(--color-surface);padding:14px 18px;display:flex;flex-direction:column;gap:4px">
       <span style="font-family:var(--font-heading);font-size:11px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--color-accent)">Score</span>
       <span style="font-family:var(--font-heading);font-size:32px;font-weight:700;line-height:1;letter-spacing:0.02em;color:var(--color-text)">{{ scorePad }}</span>
@@ -82,8 +82,8 @@
     </div>
   </div>
 
-  <div style="position:relative;width:824px;height:564px;border:1px solid var(--color-divider);border-radius:14px;overflow:hidden;background:var(--color-bg);box-shadow:0 24px 70px -40px color-mix(in srgb, var(--color-accent) 65%, transparent)">
-    <canvas ref="{{ canvasRef }}" width="1640" height="1120" style="display:block;width:820px;height:560px"></canvas>
+  <div style="position:relative;width:min(824px,100%);aspect-ratio:824/564;border:1px solid var(--color-divider);border-radius:14px;overflow:hidden;background:var(--color-bg);box-shadow:0 24px 70px -40px color-mix(in srgb, var(--color-accent) 65%, transparent)">
+    <canvas ref="{{ canvasRef }}" width="1640" height="1120" style="display:block;width:100%;height:100%"></canvas>
 
     <sc-if value="{{ overlay }}" hint-placeholder-val="{{ true }}">
       <div style="position:absolute;inset:0;background:color-mix(in srgb, var(--color-bg) 88%, transparent);backdrop-filter:blur(6px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 64px;gap:18px">
@@ -95,9 +95,9 @@
     </sc-if>
   </div>
 
-  <div style="width:824px;display:flex;flex-direction:column;gap:12px">
+  <div style="width:min(824px,100%);display:flex;flex-direction:column;gap:12px">
     <div style="height:1px;background:var(--color-divider)"></div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:32px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:clamp(16px,3vw,32px)">
       <div style="display:flex;flex-direction:column;gap:6px">
         <span style="font-family:var(--font-heading);font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--color-accent)">Steer</span>
         <span style="font-size:15px;line-height:1.5;color:var(--color-neutral-800)">Arrow keys turn the head. No reversing into your own neck.</span>

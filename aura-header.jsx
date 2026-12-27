@@ -97,7 +97,7 @@ function ribbonPath(R, amp, phase, k1, k2, tilt, steps) {
   return d + 'Z';
 }
 
-function AuraHeader({ height = 440, logo = 'uploads/AkpixelsLogo2.png', intensity = 1, sparks = true, audioSrc = null }) {
+function AuraHeader({ height = 440, logo = 'uploads/AkpixelsLogo-mark.png', intensity = 1, sparks = true, audioSrc = null }) {
   const [turn, setTurn] = React.useState(0);
   const [amp, setAmp] = React.useState(0);
   const [pitch, setPitch] = React.useState(0.5);

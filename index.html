@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head>
+<head><script src="./_runtime/open-from-disk.js" data-key="48031b45-fd76-4fde-a865-e8f2bb9aab66"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
@@ -363,7 +363,6 @@ textarea.input { min-height: 90px; resize: vertical; }
   [data-cover="typographic"] .ak-story { padding-top: 0; border-top: 1px solid var(--color-divider); margin-top: 8px; padding-block: 34px 0; }
   [data-cover="typographic"] .ak-story h3 { font-size: 38px; }
   /* blur only a cover that actually holds an image, so empty drop targets stay readable */
-  .ak-cover[data-locked="yes"] .ak-img { filter: blur(14px) saturate(0.55); transform: scale(1.06); }
   .ak-monogram { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-sm); flex: none; background: color-mix(in srgb, var(--color-accent) 22%, transparent); color: var(--color-accent-100); font-size: 11px; }
   .ak-aura > *:not(img) { position: absolute; inset: 0; }
   .ak-img { background: color-mix(in srgb, var(--color-surface) 60%, transparent); font-size: 12px; color: color-mix(in srgb, var(--color-text) 45%, transparent); }
@@ -376,21 +375,64 @@ textarea.input { min-height: 90px; resize: vertical; }
   .ak-main-btn:hover { background: var(--color-accent-300); }
   .ak-impact { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
   @media (max-width: 860px) { .ak-impact { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  /* case-study cards: cover on top, details always visible */
-  .ak-grid > article, .ak-grid article { min-width: 0; }
-  .ak-case { height: 100%; display: flex; flex-direction: column; border-radius: var(--radius-lg); overflow: hidden;
-    border: 1px solid var(--color-divider); background: color-mix(in srgb, var(--color-surface) 46%, transparent); }
-  .ak-case .ak-cover { position: relative; aspect-ratio: 16/9; overflow: hidden; background: var(--color-neutral-800); }
-  .ak-case-body { flex: 1; display: flex; flex-direction: column; gap: 11px; padding: 20px 22px 22px; }
-  .ak-case-org { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent); }
-  .ak-case-line { font-size: 14px; line-height: 1.5; margin: 0; }
-  .ak-case-line b { font-weight: 500; color: var(--color-accent-300); margin-right: 4px; }
-  .ak-feature { display: flex; flex-direction: column; gap: 14px; padding: 32px 36px; border-radius: var(--radius-lg);
-    border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent); background: color-mix(in srgb, var(--color-surface) 70%, transparent); }
-  .ak-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 36px; margin: 10px 0 0; }
-  .ak-facts dt { font-size: 13px; color: var(--color-accent-300); margin-bottom: 4px; }
-  .ak-facts dd { margin: 0; font-size: 15px; line-height: 1.55; color: color-mix(in srgb, var(--color-text) 80%, transparent); }
-  @media (max-width: 720px) { .ak-facts { grid-template-columns: 1fr; } .ak-feature { padding: 24px 20px; } }
+  /* the work: sticky index beside large stacked case-study cards */
+  .ak-work { max-width: 1180px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 36px; align-items: start; }
+  .ak-index { position: sticky; top: 92px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.4; }
+  .ak-index-head { font-size: 12px; color: color-mix(in srgb, var(--color-text) 60%, transparent); margin: 0 0 6px 14px; }
+  .ak-index a { padding: 8px 0 8px 12px; border-left: 2px solid var(--color-divider); color: color-mix(in srgb, var(--color-text) 66%, transparent); transition: color .25s ease, border-color .25s ease; }
+  .ak-index a:hover, .ak-index a[aria-current="true"] { color: var(--color-text); border-color: var(--color-accent); text-decoration: none; }
+  .ak-stack { display: flex; flex-direction: column; gap: 40px; min-width: 0; }
+  .ak-big { --tint: #5ceaff; scroll-margin-top: 84px; padding: 16px; border-radius: 24px; border: 1px solid color-mix(in srgb, var(--tint) 24%, transparent);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--tint) 17%, #0b1226), color-mix(in srgb, var(--tint) 5%, #0b1226) 72%); }
+  .ak-big-main { display: flex; flex-direction: column; align-items: center; gap: 36px; padding: 44px 24px 36px; text-align: center; }
+  .ak-big-text { max-width: 620px; display: flex; flex-direction: column; align-items: inherit; gap: 14px; }
+  .ak-big-name { margin: 0; font-family: var(--font-heading); font-size: 17px; font-weight: 500; color: color-mix(in srgb, var(--tint) 62%, #ffffff); }
+  .ak-big-head { margin: 0; font-size: clamp(28px, 3.6vw, 44px); font-weight: 600; line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; }
+  .ak-big-sum { margin: 0; font-size: 17px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 82%, transparent); text-wrap: pretty; }
+  .ak-big-art { width: 100%; max-width: 760px; overflow: hidden; border-radius: 14px; box-shadow: 0 30px 70px -34px color-mix(in srgb, var(--tint) 60%, transparent); }
+  .ak-big-art img { width: 100%; height: auto; display: block; }
+  .ak-big-art[data-locked="yes"] img { filter: blur(14px) saturate(0.55); transform: scale(1.06); }
+  @media (min-width: 1000px) {
+    .ak-big:not([data-layout="center"]) .ak-big-main { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 40px; padding: 52px 20px 52px 28px; text-align: left; justify-items: start; }
+    .ak-big:not([data-layout="center"]) .ak-big-text { align-items: flex-start; }
+    .ak-big:not([data-layout="center"]) .ak-big-head { font-size: clamp(28px, 2.9vw, 36px); }
+    .ak-big[data-layout="left"] .ak-big-main { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); padding: 52px 28px 52px 20px; }
+    .ak-big[data-layout="left"] .ak-big-art { order: -1; }
+  }
+  .ak-big-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding: 22px 26px; border-radius: 16px; background: color-mix(in srgb, #050914 62%, transparent); }
+  .ak-big-facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 0; }
+  .ak-big-facts dt { font-size: 12px; color: color-mix(in srgb, var(--color-text) 62%, transparent); }
+  .ak-big-facts dd { margin: 2px 0 0; font-size: 15px; font-weight: 500; line-height: 1.35; }
+  .ak-big-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .ak-pill { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; cursor: pointer;
+    background: #f4f6ff; color: #0a1020; font-family: var(--font-heading); font-size: 14px; font-weight: 600; text-decoration: none; transition: background .2s ease; }
+  .ak-soon { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; font-size: 14px; font-weight: 500;
+    border: 1px solid color-mix(in srgb, var(--color-text) 34%, transparent); color: color-mix(in srgb, var(--color-text) 82%, transparent); }
+  .ak-pill-quiet { background: transparent; color: var(--color-text); border: 1px solid color-mix(in srgb, var(--color-text) 34%, transparent); }
+  .ak-pill:hover { background: color-mix(in srgb, var(--tint) 45%, #ffffff); color: #0a1020; text-decoration: none; }
+  .ak-case-line { font-size: 15px; line-height: 1.5; margin: 0; }
+  .ak-case-line b { font-weight: 500; color: color-mix(in srgb, var(--tint) 62%, #ffffff); margin-right: 4px; }
+  @media (max-width: 1040px) { .ak-work { grid-template-columns: minmax(0, 1fr); } .ak-index { display: none; } }
+  @media (max-width: 720px) {
+    .ak-work { padding: 0 20px; } .ak-stack { gap: 24px; }
+    .ak-big { padding: 10px; border-radius: 20px; } .ak-big-main { padding: 30px 10px 24px; gap: 26px; }
+    .ak-big-sum { font-size: 16px; } .ak-big-foot { padding: 18px; } .ak-big-facts { gap: 14px 28px; }
+    .ak-big-cta, .ak-big-cta .ak-pill { width: 100%; }
+  }
+  .ak-ask { width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; margin: auto; padding: 30px; border-radius: 20px; color: var(--color-text); background: #101833;
+    border: 1px solid color-mix(in srgb, var(--color-text) 18%, transparent); box-shadow: 0 30px 80px rgba(0, 0, 0, .6); cursor: auto; }
+  .ak-ask::backdrop { background: rgba(4, 7, 18, .74); }
+  .ak-ask h2 { margin: 0; font-size: 25px; line-height: 1.2; letter-spacing: -0.03em; }
+  .ak-ask p { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: color-mix(in srgb, var(--color-text) 78%, transparent); overflow-wrap: anywhere; }
+  .ak-ask p b { font-weight: 500; color: var(--color-text); }
+  .ak-ask form { display: flex; flex-direction: column; gap: 8px; margin-top: 22px; }
+  .ak-ask label { font-size: 14px; font-weight: 500; }
+  .ak-ask input { width: 100%; min-height: 46px; margin-bottom: 10px; padding: 0 14px; border-radius: 10px; font: 400 16px var(--font-body); color: var(--color-text);
+    background: rgba(255, 255, 255, .06); border: 1px solid color-mix(in srgb, var(--color-text) 40%, transparent); }
+  .ak-ask-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .ak-ask .ak-pill { --tint: #5ceaff; cursor: pointer; }
+  .ak-ask .ak-pill:disabled { opacity: .6; cursor: default; }
+  .ak-ask .ak-pill-quiet:hover, .ak-pill-quiet:hover { background: color-mix(in srgb, var(--color-text) 12%, transparent); color: var(--color-text); }
   section[id] { scroll-margin-top: 64px; }
   .ak-step .ak-step-glow { transition: opacity .35s ease; }
   .ak-step:hover .ak-step-glow { opacity: 1; }
@@ -507,12 +549,12 @@ textarea.input { min-height: 90px; resize: vertical; }
 
   /* ── responsive ─────────────────────────────────────────────── */
   img, svg, canvas { max-width: 100%; }
-  @media (max-width: 560px) { .ak-cert { width: 60px !important; height: 54px !important; } }
+  @media (max-width: 560px) { .ak-cert { width: 60px !important; height: 60px !important; } }
   @media (max-width: 900px) {
     .ak-nav { gap: 14px !important; font-size: 13px !important; }
   }
   @media (max-width: 700px) {
-    main > section, main > sc-if > section, main > div, #work > div, #work > .ak-grid,
+    main > section, main > sc-if > section, main > div, #work > div:first-child,
     #contact > div, header > div, footer { padding-left: 20px !important; padding-right: 20px !important; }
     main > section, main > sc-if > section { padding-top: 48px !important; }
     #work, #contact { padding-left: 0 !important; padding-right: 0 !important; }
@@ -533,7 +575,7 @@ textarea.input { min-height: 90px; resize: vertical; }
     .ak-help-ico svg { width: 25px; height: 25px; }
   }
   @media (max-width: 400px) {
-    main > section, main > sc-if > section, main > div, #work > div, #work > .ak-grid,
+    main > section, main > sc-if > section, main > div, #work > div:first-child,
     #contact > div, header > div, footer { padding-left: 16px !important; padding-right: 16px !important; }
     .ak-help-row { padding-left: 16px; padding-right: 16px; margin-left: -16px; margin-right: -16px; scroll-padding-left: 16px; }
     .ak-aura { height: 260px; }
@@ -555,14 +597,10 @@ textarea.input { min-height: 90px; resize: vertical; }
       <div class="ak-gate-item" aria-hidden="true" style="position:relative;width:min(340px,40vh);height:min(340px,40vh);pointer-events:none;overflow:hidden">
         <x-import component-from-global-scope="AuraHeader" from="./aura-header.jsx" height="100%" audio-src="{{ introAudio }}" hint-size="100%,100%"></x-import>
       </div>
-      <h1 id="ak-gate-title" class="ak-gate-item" style="position: relative; margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: clamp(34px,6vw,70px); line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance; animation-delay: .05s">Ashish Kapoor<br><span style="font-size:0.52em;letter-spacing:-0.01em;color:color-mix(in srgb, var(--color-text) 55%, transparent)">Portfolio 2026</span></h1>
+      <h1 id="ak-gate-title" class="ak-gate-item" style="position: relative; margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: clamp(34px,6vw,70px); line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance; animation-delay: .05s">Ashish Kapoor<br><span style="font-size:0.52em;letter-spacing:-0.01em;color:color-mix(in srgb, var(--color-text) 55%, transparent)">Portfolio 2027</span></h1>
       <button type="button" class="ak-gate-item ak-gate-btn" onClick="{{ onEnter }}" aria-label="Enter the portfolio" data-tip="Enter the portfolio" data-tip-pos="below" style="position:relative;display:inline-flex;align-items:center;gap:12px;padding:14px 30px;border-radius:999px;border:1px solid color-mix(in srgb, var(--color-text) 34%, transparent);background:transparent;color:var(--color-text);font-family:var(--font-heading);font-size:15px;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;min-height:48px;transition:background .25s, color .25s, border-color .25s, box-shadow .3s ease;animation-delay:.28s">
         <span>Enter</span>
         <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path></svg>
-      </button>
-      <button type="button" class="ak-gate-item ak-sound" onClick="{{ onToggleIntro }}" aria-pressed="{{ introPlayingStr }}" aria-label="{{ soundLabel }}" data-tip="{{ soundLabel }}" data-tip-pos="below" style="position:relative;display:inline-flex;align-items:center;gap:9px;margin-top:-14px;padding:8px 14px;border:0;border-radius:999px;background:transparent;color:color-mix(in srgb, var(--color-text) 52%, transparent);font-family:var(--font-body);font-size:13px;letter-spacing:0.02em;cursor:pointer;min-height:40px;transition:color .25s ease;animation-delay:.42s">
-        <span class="ak-sound-eq" data-on="{{ introPlayingStr }}" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span>{{ soundLabel }}</span>
       </button>
     </div>
   </sc-if>
@@ -570,7 +608,7 @@ textarea.input { min-height: 90px; resize: vertical; }
   <header style="position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px); background: color-mix(in srgb, var(--color-bg) 84%, transparent)">
     <div style="max-width: 940px; margin: 0 auto; padding: 16px 32px; display: flex; align-items: center; gap: 24px; height: 52px">
       <a href="#top" aria-label="Ashish Kapoor — back to top" data-tip="Back to top" data-tip-pos="below" style="display:flex;align-items:center;gap:10px;font-family:var(--font-heading);font-weight:500;font-size:16px;color:var(--color-text);text-decoration:none;margin-right:auto">
-        <img src="uploads/AkpixelsLogo2.png" alt="" width="28" height="28" style="display:block;width:28px;height:28px;object-fit:contain;flex:none">
+        <img src="uploads/AkpixelsLogo-mark.png" alt="" width="28" height="28" style="display:block;width:28px;height:28px;object-fit:contain;flex:none">
         Ashish Kapoor
       </a>
       <button type="button" class="ak-sound" onClick="{{ onToggleIntro }}" aria-pressed="{{ introPlayingStr }}" aria-label="{{ soundLabel }}" data-tip="{{ soundLabel }}" data-tip-pos="below" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:transparent;color:color-mix(in srgb, var(--color-text) 52%, transparent);cursor:pointer;transition:color .25s ease">
@@ -578,7 +616,7 @@ textarea.input { min-height: 90px; resize: vertical; }
         <svg class="ak-sound-ico" width="17" height="17" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M155.51,24.81a8,8,0,0,0-8.42.88L77.25,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H77.25l69.84,54.31A8,8,0,0,0,160,224V32A8,8,0,0,0,155.51,24.81ZM32,96H72v64H32ZM144,207.64,88,164.09V91.91l56-43.55Zm54-106.3a40,40,0,0,1,0,53.32,8,8,0,0,1-12-10.58,24,24,0,0,0,0-32.16,8,8,0,1,1,12-10.58Z"></path></svg>
       </button>
       <nav aria-label="Primary" class="ak-nav" style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:20px;font-size:14px">
-        <a href="#work" data-tip="Four case studies" data-tip-pos="below" style="color:color-mix(in srgb, var(--color-text) 66%, transparent)">Work</a>
+        <a href="#work" data-tip="Case studies" data-tip-pos="below" style="color:color-mix(in srgb, var(--color-text) 66%, transparent)">Work</a>
         <a href="#how" data-tip="Four steps, starting with research" data-tip-pos="below" style="color:color-mix(in srgb, var(--color-text) 66%, transparent)">How I work</a>
         <a href="#now" data-tip="What I'm working on" data-tip-pos="below" style="color:color-mix(in srgb, var(--color-text) 66%, transparent)">Right Now</a>
         <a href="#contact" data-tip="Email, LinkedIn, résumé" data-tip-pos="below" style="color:color-mix(in srgb, var(--color-text) 66%, transparent)">Say hello</a>
@@ -593,7 +631,7 @@ textarea.input { min-height: 90px; resize: vertical; }
         
       <img class="ak-img" src="images/headshot.jpg" alt="Ashish Kapoor" style="width:100%;height:100%;object-fit:cover;display:block"></span>
       <span style="font-size:15px;color:color-mix(in srgb, var(--color-text) 58%, transparent);line-height:1.5">Lead Product Designer at Evalueserve<br>Gurugram, India · Open to conversations</span>
-      <img src="uploads/pasted-1787419133851-0.png" alt="HFI Certified User Experience Analyst (CXA) badge" class="ak-cert" style="width:92px;height:82px;object-fit:contain;flex:none;margin-left:auto;transform:rotate(-6deg);filter:drop-shadow(0 8px 22px rgba(0,0,0,.55))">
+      <img src="uploads/Ashish-Kapoor-5a00.png" alt="HFI CXA — Certified Experience Architect, 2023-671" class="ak-cert" style="width:96px;height:96px;object-fit:contain;flex:none;margin-left:auto;transform:rotate(-6deg);filter:drop-shadow(0 8px 22px rgba(0,0,0,.55))">
     </div>
     <h1 data-reveal="" class="ak-h1" style="font-size: clamp(28px,3.4vw,40px); line-height: 1.15; letter-spacing: -0.03em; margin: 0 0 20px; max-width: 24ch; text-wrap: pretty; font-weight: 400">Hey, I'm Ashish Kapoor.<br>I design enterprise software that people use all day.</h1>
     <div data-reveal="" class="ak-lede" style="max-width: 60ch; display: flex; flex-direction: column; gap: 12px; font-size: 16px; color: color-mix(in srgb, var(--color-text) 80%, transparent)">
@@ -604,11 +642,11 @@ textarea.input { min-height: 90px; resize: vertical; }
         View my work
         <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"></path></svg>
       </a>
-      <a class="btn btn-secondary" href="uploads/Ashish_Kapoor_UX2026PDF.pdf" download="Ashish_Kapoor_Resume.pdf" data-tip="PDF, downloads to your device" style="text-decoration:none">
+      <a class="btn btn-secondary" href="{{ resume }}" download="Ashish_Kapoor_Resume_2027.pdf" data-tip="PDF, downloads to your device" style="text-decoration:none">
         <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-40.49-71.51a8,8,0,0,1,0,11.31l-26.34,26.35a8,8,0,0,1-11.32,0L95.51,155.8a8,8,0,0,1,11.31-11.31L120,157.67V112a8,8,0,0,1,16,0v45.67l13.17-13.18A8,8,0,0,1,159.51,144.49Z"></path></svg>
         Download my résumé
       </a>
-      <a class="btn btn-secondary" href="https://www.linkedin.com/in/ashish-kapoor-~-hfi-certified-cxa%E2%84%A2-18aa5a59" target="_blank" rel="noopener" data-tip="Opens LinkedIn in a new tab" style="text-decoration:none">
+      <a class="btn btn-secondary" href="{{ linkedin }}" target="_blank" rel="noopener" data-tip="Opens LinkedIn in a new tab" style="text-decoration:none">
         <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72A12,12,0,0,1,100,84Z"></path></svg>
         LinkedIn
       </a>
@@ -656,62 +694,43 @@ textarea.input { min-height: 90px; resize: vertical; }
     </div>
   </section>
 
-  <section id="work" style="padding:64px 0 0">
-    <div style="max-width:1180px;margin:0 auto;padding:0 32px 8px">
+  <section id="work" style="padding:72px 0 0">
+    <div style="max-width:1180px;margin:0 auto;padding:0 32px 34px">
       <h2 data-reveal="" style="font-size:13px;letter-spacing:0.14em;text-transform:uppercase;margin:0 0 14px;color:var(--color-accent)">The work</h2>
-      <p data-reveal="" style="max-width:56ch;font-size:18px;color:color-mix(in srgb, var(--color-text) 72%, transparent);margin:0">Four case studies are client-confidential, so each opens with its own access code. <a href="#contact">Ask me</a> and I'll send you the one you need.</p>
+      <p data-reveal="" style="max-width:60ch;font-size:18px;color:color-mix(in srgb, var(--color-text) 72%, transparent);margin:0;text-wrap:pretty">Some of these case studies are client-confidential and open with an access code. <a href="#contact" aria-haspopup="dialog" onClick="{{ onAsk }}">Request access</a> and I'll send it to you. The pictures are illustrations, not client screens.</p>
     </div>
 
-    <!-- Open case study. Hidden until SHOW_SUPPLY_CHAIN is set to true, in the script near the end of this file. -->
-    <sc-if value="{{ showSupplyChain }}" hint-placeholder-val="{{ false }}">
-    <div class="ak-grid" style="max-width:1180px;margin:0 auto;padding:26px 32px 0">
-      <article class="ak-feature">
-        <span class="ak-case-org">Supply chain and planning · In progress · Open to read</span>
-        <h3 style="font-size:clamp(23px,2.6vw,30px);letter-spacing:-0.025em;margin:0;max-width:26ch;text-wrap:balance">Turning a heavy AI prototype into a product people can use</h3>
-        <dl class="ak-facts">
-          <div>
-            <dt>Problem</dt>
-            <dd>I was given an AI prototype covering supply, procurement, and sales and operations planning. It was heavy, unintuitive and hard to use.</dd>
-          </div>
-          <div>
-            <dt>My role</dt>
-            <dd>Lead Product Designer. I work directly with the business, from scratch, to understand what they need and learn the domain in depth.</dd>
-          </div>
-          <div>
-            <dt>Approach</dt>
-            <dd>Understand the domain and the work first, then simplify the prototype into something people can use.</dd>
-          </div>
-          <div>
-            <dt>Where it stands</dt>
-            <dd>In progress across all three modules. I will add results once there are some to share.</dd>
-          </div>
-        </dl>
-      </article>
-    </div>
-    </sc-if>
-
-    <div class="ak-grid" style="max-width:1180px;margin:0 auto;padding:26px 32px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
-    <sc-for list="{{ studies }}" as="s" hint-placeholder-count="4">
-      <article>
-        <div data-reveal="" class="ak-cover-wrap ak-case">
-            <div class="ak-cover" data-locked="{{ s.coverLocked }}">
-              <img class="ak-img" src="{{ s.cover }}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
-            </div>
-            <div class="ak-case-body">
-              <span class="ak-case-org">{{ s.org }}</span>
-              <h3 style="font-size:21px;letter-spacing:-0.025em;margin:0">{{ s.title }}</h3>
-              <p style="font-size:14px;line-height:1.55;margin:0;color:color-mix(in srgb, var(--color-text) 82%, transparent);text-wrap:pretty">{{ s.summary }}</p>
+    <div class="ak-work">
+      <nav class="ak-index" aria-label="Case studies">
+        <span class="ak-index-head">Case studies</span>
+        <sc-for list="{{ studies }}" as="s" hint-placeholder-count="4">
+          <a href="#case-{{ s.slug }}" data-case="{{ s.slug }}">{{ s.title }}</a>
+        </sc-for>
+      </nav>
+      <div class="ak-stack">
+      <sc-for list="{{ studies }}" as="s" hint-placeholder-count="4">
+        <article id="case-{{ s.slug }}" class="ak-big" data-layout="{{ s.layout }}" style="--tint:{{ s.color }}" aria-labelledby="title-{{ s.slug }}">
+          <div class="ak-big-main">
+            <div class="ak-big-text">
+              <p id="title-{{ s.slug }}" class="ak-big-name">{{ s.title }}</p>
+              <h3 class="ak-big-head">{{ s.headline }}</h3>
+              <p class="ak-big-sum">{{ s.summary }}</p>
               <sc-if value="{{ s.hasRole }}" hint-placeholder-val="{{ false }}"><p class="ak-case-line"><b>My role</b> {{ s.role }}</p></sc-if>
               <sc-if value="{{ s.hasResult }}" hint-placeholder-val="{{ false }}"><p class="ak-case-line"><b>Result</b> {{ s.result }}</p></sc-if>
-              <div style="display:flex;flex-wrap:wrap;gap:6px">
-                <sc-for list="{{ s.tags }}" as="t" hint-placeholder-count="3">
-                  <span class="tag tag-outline">{{ t }}</span>
-                </sc-for>
-              </div>
-
-              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:auto;padding-top:6px">
+            </div>
+            <div class="ak-big-art" data-locked="{{ s.coverLocked }}"><img src="{{ s.picture }}" alt="" loading="lazy"></div>
+          </div>
+          <div class="ak-big-foot">
+            <dl class="ak-big-facts">
+              <sc-for list="{{ s.facts }}" as="f" hint-placeholder-count="3">
+                <div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
+              </sc-for>
+            </dl>
+            <div class="ak-big-cta">
+                <sc-if value="{{ s.soon }}" hint-placeholder-val="{{ false }}"><span class="ak-soon">Coming soon</span></sc-if>
+                <sc-if value="{{ s.open }}" hint-placeholder-val="{{ false }}"><a class="ak-pill" href="{{ s.href }}" target="_blank" rel="noopener">Open case study</a></sc-if>
                 <sc-if value="{{ s.unlocked }}" hint-placeholder-val="{{ true }}">
-                  <a class="btn btn-primary" href="{{ s.href }}" target="_blank" rel="noopener" data-tip="Opens the case study PDF in a new tab" style="text-decoration:none;font-size:13px;padding:9px 16px">Open case study</a>
+                  <a class="ak-pill" href="{{ s.href }}" target="_blank" rel="noopener" data-tip="Opens the case study PDF in a new tab">Open case study</a>
                   <button type="button" onClick="{{ s.onLock }}" aria-label="Lock this case study again" data-tip="Lock again" style="background:none;border:0;padding:6px;color:color-mix(in srgb, var(--color-text) 58%, transparent);font-size:12px;cursor:pointer;font-family:var(--font-body)">Lock</button>
                 </sc-if>
 
@@ -726,17 +745,18 @@ textarea.input { min-height: 90px; resize: vertical; }
                     </form>
                   </sc-if>
                   <sc-if value="{{ s.promptClosed }}" hint-placeholder-val="{{ true }}">
-                    <button class="btn btn-secondary" type="button" onClick="{{ s.onOpen }}" data-tip="Ask me for the code and I'll send it" style="font-size:13px;padding:9px 16px">
+                    <button class="ak-pill" type="button" aria-haspopup="dialog" onClick="{{ s.onAsk }}">Request access</button>
+                    <button class="ak-pill ak-pill-quiet" type="button" onClick="{{ s.onOpen }}">
                       <svg width="15" height="15" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Zm-68-56a12,12,0,1,1-12-12A12,12,0,0,1,140,152Z"></path></svg>
                       Enter access code
                     </button>
                   </sc-if>
                 </sc-if>
-              </div>
             </div>
-        </div>
-      </article>
-    </sc-for>
+          </div>
+        </article>
+      </sc-for>
+      </div>
     </div>
   </section>
 
@@ -831,18 +851,18 @@ textarea.input { min-height: 90px; resize: vertical; }
         <div data-reveal="">
           <h2 style="font-size:clamp(24px,2.6vw,30px);letter-spacing:-0.03em;margin:0 0 8px">Say hello</h2>
           <p style="font-size:15px;max-width:44ch;color:color-mix(in srgb, var(--color-text) 74%, transparent);margin:0">If you're hiring, building something in this space, or want to read a case study, write to me. I answer everything.</p>
-          <a class="btn btn-primary ak-main-btn" href="mailto:a.kpr1991@gmail.com?subject=Case%20study%20access&amp;body=Hi%20Ashish%2C%0A%0AI%27d%20like%20to%20read%20this%20case%20study%3A%20" style="margin-top:18px">Request case study access</a>
+          <button class="btn btn-primary ak-main-btn" type="button" aria-haspopup="dialog" onClick="{{ onAsk }}" style="margin-top:18px">Request case study access</button>
         </div>
         <div data-reveal="" style="display:flex;flex-direction:column;gap:10px;font-size:14px">
           <a href="mailto:a.kpr1991@gmail.com" aria-label="Email a.kpr1991@gmail.com" data-tip="a.kpr1991@gmail.com" style="display:flex;align-items:center;gap:10px">
             <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43ZM98.71,128,40,181.81V74.19Zm11.84,10.85,12,11.05a8,8,0,0,0,10.82,0l12-11.05,58,53.15H52.57ZM157.29,128,216,74.18V181.82Z"></path></svg>
             a.k••••@gmail.com
           </a>
-          <a href="https://www.linkedin.com/in/ashish-kapoor-~-hfi-certified-cxa%E2%84%A2-18aa5a59" target="_blank" rel="noopener" data-tip="Opens LinkedIn in a new tab" style="display:flex;align-items:center;gap:10px">
+          <a href="{{ linkedin }}" target="_blank" rel="noopener" data-tip="Opens LinkedIn in a new tab" style="display:flex;align-items:center;gap:10px">
             <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72A12,12,0,0,1,100,84Z"></path></svg>
-            <span style="min-width:0;overflow-wrap:anywhere">linkedin.com/in/ashish-kapoor-~-hfi-certified-cxa™-18aa5a59</span>
+            <span style="min-width:0;overflow-wrap:anywhere">{{ linkedinText }}</span>
           </a>
-          <a href="uploads/Ashish_Kapoor_UX2026PDF.pdf" download="Ashish_Kapoor_Resume.pdf" data-tip="PDF, downloads to your device" style="display:flex;align-items:center;gap:10px">
+          <a href="{{ resume }}" download="Ashish_Kapoor_Resume_2027.pdf" data-tip="PDF, downloads to your device" style="display:flex;align-items:center;gap:10px">
             <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-40.49-71.51a8,8,0,0,1,0,11.31l-26.34,26.35a8,8,0,0,1-11.32,0L95.51,155.8a8,8,0,0,1,11.31-11.31L120,157.67V112a8,8,0,0,1,16,0v45.67l13.17-13.18A8,8,0,0,1,159.51,144.49Z"></path></svg>
             Download my résumé
           </a>
@@ -854,10 +874,37 @@ textarea.input { min-height: 90px; resize: vertical; }
   </main>
 
   <footer style="max-width:940px;margin:0 auto;padding:20px 32px 28px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:13px;color:color-mix(in srgb, var(--color-text) 42%, transparent)">
-    <img src="uploads/AkpixelsLogo2.png" alt="AKpixels" width="44" height="44" style="width:44px;height:44px;object-fit:contain;display:block">
-    <span>© 2026 Ashish Kapoor · AKpixels</span>
+    <img src="uploads/AkpixelsLogo-mark.png" alt="AKpixels" width="44" height="44" style="width:44px;height:44px;object-fit:contain;display:block">
+    <span>© 2027 Ashish Kapoor · AKpixels</span>
   </footer>
 
+  <dialog id="ak-ask" class="ak-ask" aria-labelledby="ak-ask-title" onClick="{{ onAskBackdrop }}">
+    <sc-if value="{{ askForm }}" hint-placeholder-val="{{ true }}">
+      <h2 id="ak-ask-title">Request access</h2>
+      <p>{{ askIntro }}</p>
+      <form onSubmit="{{ onAskSubmit }}">
+        <label for="ak-ask-name">Name</label>
+        <input id="ak-ask-name" name="name" type="text" autoComplete="name" required="" maxLength="100">
+        <label for="ak-ask-email">Email</label>
+        <input id="ak-ask-email" name="email" type="email" autoComplete="email" required="" maxLength="200">
+        <input name="_honey" type="text" tabindex="-1" autoComplete="off" aria-hidden="true" style="display:none">
+        <span role="alert" style="font-size:14px;color:#ff9ab3">{{ askError }}</span>
+        <div class="ak-ask-row">
+          <button class="ak-pill" type="submit" disabled="{{ askSending }}">{{ askButton }}</button>
+          <button class="ak-pill ak-pill-quiet" type="button" onClick="{{ onAskClose }}">Cancel</button>
+        </div>
+      </form>
+    </sc-if>
+    <sc-if value="{{ askDone }}" hint-placeholder-val="{{ false }}">
+      <h2 id="ak-ask-title" tabindex="-1">{{ askDoneTitle }}</h2>
+      <p role="status">{{ askDoneText }}</p>
+      <sc-if value="{{ askDrafted }}" hint-placeholder-val="{{ false }}">
+        <p>{{ askFallback }} <a href="{{ askGmail }}" target="_blank" rel="noopener">Gmail</a>, <a href="{{ askOutlook }}" target="_blank" rel="noopener">Outlook</a> or <a href="{{ askApp }}">your email app</a>.</p>
+        <p>My address is <b>{{ askAddress }}</b></p>
+      </sc-if>
+      <div class="ak-ask-row" style="margin-top:22px"><button class="ak-pill" type="button" onClick="{{ onAskClose }}">Close</button></div>
+    </sc-if>
+  </dialog>
 
 </div></x-dc>
 <script type="text/x-dc" data-dc-script data-props="{
@@ -902,7 +949,7 @@ textarea.input { min-height: 90px; resize: vertical; }
   }
 }">
 class Component extends DCLogic {
-  state = { list: [], unlocked: {}, inputs: {}, errors: {}, prompt: null, entered: (typeof location !== "undefined" && location.hash && location.hash !== "#top" ? true : (typeof location !== "undefined" && location.hash === "#top")), leaving: false, introPlaying: false };
+  state = { list: [], unlocked: {}, inputs: {}, errors: {}, prompt: null, entered: (typeof location !== "undefined" && location.hash && location.hash !== "#top" ? true : (typeof location !== "undefined" && location.hash === "#top")), leaving: false, introPlaying: false, ask: { study: "", step: "form", error: "", links: {} } };
 
   componentDidMount() {
     // the aura publishes window.__akIntro once its audio graph exists
@@ -964,7 +1011,7 @@ class Component extends DCLogic {
     this._curRaf = requestAnimationFrame(loop);
   }
 
-  componentDidUpdate() {
+  componentDidUpdate() { this.trackCases();
     this.applyAccent();
     if (this.props.revealMotion === false) this.revealAll();
     else if (document.documentElement.classList.contains("js-reveal")) this.observe();
@@ -1021,6 +1068,20 @@ class Component extends DCLogic {
     }, 120);
   }
 
+  // marks the case study on screen in the side index
+  trackCases() {
+    if (this._cases || !("IntersectionObserver" in window)) return;
+    const cards = document.querySelectorAll(".ak-big");
+    if (!cards.length) return;
+    this._cases = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      document.querySelectorAll(".ak-index a").forEach((l) => {
+        if ("case-" + l.dataset.case === e.target.id) l.setAttribute("aria-current", "true"); else l.removeAttribute("aria-current");
+      });
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    cards.forEach((c) => this._cases.observe(c));
+  }
+
   observe() {
     if (!("IntersectionObserver" in window)) { this.revealAll(); return; }
     if (!this.io) {
@@ -1031,7 +1092,7 @@ class Component extends DCLogic {
     document.querySelectorAll("[data-reveal]:not(.is-in)").forEach((el) => this.io.observe(el));
   }
 
-  componentWillUnmount() { if (this.io) this.io.disconnect(); clearTimeout(this.fallback); if (this._curOff) this._curOff(); }
+  componentWillUnmount() { if (this.io) this.io.disconnect(); if (this._cases) this._cases.disconnect(); clearTimeout(this.fallback); if (this._curOff) this._curOff(); }
 
   async sha256(text) {
     const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
@@ -1051,26 +1112,113 @@ class Component extends DCLogic {
     try { localStorage.setItem("ak-portfolio-unlocked", JSON.stringify(unlocked)); } catch (e) {}
   }
 
+  // The request popup. `study` is a case study title, or "" for a general request.
+  openAsk(study) {
+    this.setState({ ask: { study, step: "form", error: "", links: {} } });
+    const box = document.getElementById("ak-ask");
+    if (box && !box.open) box.showModal();
+    setTimeout(() => { const n = document.getElementById("ak-ask-name"); if (n) n.focus(); }, 40);
+  }
+
+  closeAsk() {
+    const box = document.getElementById("ak-ask");
+    if (box && box.open) box.close();
+  }
+
+  // Links that open a new message to Ashish in each email provider.
+  mailLinks(subject, body) {
+    const to = encodeURIComponent(this.askAddress()), su = encodeURIComponent(subject), bo = encodeURIComponent(body);
+    return {
+      app: "mailto:" + this.askAddress() + "?subject=" + su + "&body=" + bo,
+      gmail: "https://mail.google.com/mail/?view=cm&fs=1&to=" + to + "&su=" + su + "&body=" + bo,
+      outlook: "https://outlook.live.com/mail/0/deeplink/compose?to=" + to + "&subject=" + su + "&body=" + bo,
+      yahoo: "https://compose.mail.yahoo.com/?to=" + to + "&subject=" + su + "&body=" + bo
+    };
+  }
+
+  // Picks the provider from the visitor's address. Phones and other addresses
+  // use the device's own email app.
+  mailProvider(email) {
+    if (window.matchMedia("(pointer: coarse)").matches) return "app";
+    const host = email.split("@").pop().toLowerCase();
+    if (/^(gmail|googlemail)\.com$/.test(host)) return "gmail";
+    if (/^(outlook|hotmail|live|msn)\./.test(host)) return "outlook";
+    if (/^(yahoo|ymail|rocketmail)\./.test(host)) return "yahoo";
+    return "app";
+  }
+
+  // Request opens the visitor's email with everything filled in. If
+  // PROFILE.requestUrl is set, the request is emailed from the page instead.
+  async sendAsk(name, email, trap) {
+    const me = window.PROFILE || {};
+    const study = this.state.ask.study || "Case studies";
+    const patch = (more) => this.setState((st) => ({ ask: { ...st.ask, ...more } }));
+    const done = (more) => {
+      patch({ error: "", ...more });
+      setTimeout(() => { const t = document.getElementById("ak-ask-title"); if (t) t.focus(); }, 40);
+    };
+    const subject = "Case study access: " + study;
+    const body = "Hi Ashish,\n\nI'd like access to: " + study + "\n\nName: " + name + "\nEmail: " + email;
+    const links = this.mailLinks(subject, body);
+    if (!me.requestUrl) {
+      const via = this.mailProvider(email);
+      if (via === "app") window.location.href = links.app;
+      else window.open(links[via], "_blank", "noopener");
+      done({ step: "drafted", links });
+      return;
+    }
+    patch({ step: "sending", error: "" });
+    try {
+      const res = await fetch(me.requestUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        // underscore fields are FormSubmit options; _honey catches bots
+        body: JSON.stringify({ name, email, "case study": study, _subject: subject, _template: "table", _honey: trap })
+      });
+      const reply = await res.json().catch(() => ({}));
+      // FormSubmit answers 200 with success "false" when it did not deliver
+      if (!res.ok || String(reply.success) === "false") throw new Error("Request not delivered");
+      done({ step: "sent" });
+    } catch (e) {
+      done({ step: "failed", links });
+    }
+  }
+
+  askAddress() { return (window.PROFILE || {}).email || "a.kpr1991@gmail.com"; }
+
   renderVals() {
-    // Open supply chain case study: change false to true once Evalueserve has cleared the text.
-    const SHOW_SUPPLY_CHAIN = false;
     const blur = this.props.blurLockedCovers !== false;
-    const studies = (this.state.list || []).map((s) => {
-      const open = !!this.state.unlocked[s.slug];
+    const LAYOUTS = ["center", "right", "center", "left"];
+    const COLORS = ["#5ceaff", "#4f83ff", "#9b6dff", "#ff5fd8", "#3fd6b0", "#ffb35c"];
+    const studies = (this.state.list || []).map((entry, i) => {
+      // only a title is required in EDIT-MY-PROJECTS.js; everything else has a default
+      const s = { ...entry, slug: entry.slug || String(entry.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") };
+      const status = s.status || (s.passwordHash || s.password ? "locked" : s.href ? "open" : "soon");
+      const open = status === "locked" && !!this.state.unlocked[s.slug];
       return {
         ...s,
         slotId: "v2-cover-" + s.slug,
+        // a drawn picture is safe to show; a cover photo stays blurred until unlocked
+        picture: s.picture || s.cover || "images/work/generic.svg",
+        layout: s.layout || LAYOUTS[i % LAYOUTS.length],
+        color: s.color || COLORS[i % COLORS.length],
+        summary: s.summary || "",
+        soon: status === "soon",
+        open: status === "open",
+        headline: s.headline || s.title,
+        facts: (s.facts || []).map((f) => ({ label: f[0], value: f[1] })),
         hasRole: !!s.role,
         hasResult: !!s.result,
-        coverLocked: !open && blur ? "yes" : "no",
+        coverLocked: status === "locked" && !open && blur && !s.picture && s.cover ? "yes" : "no",
         unlocked: open,
-        locked: !open,
+        locked: status === "locked" && !open,
         value: this.state.inputs[s.slug] || "",
         error: !!this.state.errors[s.slug],
         promptOpen: !open && this.state.prompt === s.slug,
         promptClosed: !open && this.state.prompt !== s.slug,
-        errorText: this.state.errors[s.slug] ? "That code doesn't match. Try again or ask me for it." : "",
+        errorText: this.state.errors[s.slug] ? "That code doesn't match. Try again or request access." : "",
         errorColor: "#ff7a9a",
+        onAsk: () => this.openAsk(s.title),
         onOpen: () => this.setState({ prompt: s.slug }),
         onClose: () => this.setState((st) => ({ prompt: null, errors: { ...st.errors, [s.slug]: false } })),
         onChange: (e) => {
@@ -1098,13 +1246,44 @@ class Component extends DCLogic {
         }
       };
     });
+    const ask = this.state.ask;
+    const me = window.PROFILE || {};
+    const linkedin = me.linkedin || "https://www.linkedin.com/in/ashish-kapoor-18aa5a59/";
     return {
       studies,
+      linkedin,
+      linkedinText: linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""),
+      resume: me.resume || "uploads/Ashish_Kapoor_Resume_2027.pdf",
+      askForm: ask.step === "form" || ask.step === "sending",
+      askDone: ask.step === "sent" || ask.step === "drafted" || ask.step === "failed",
+      askDrafted: ask.step === "drafted" || ask.step === "failed",
+      askFallback: ask.step === "failed" ? "Open it in" : "Nothing opened? Try",
+      askSending: ask.step === "sending",
+      askButton: ask.step === "sending" ? "Sending…" : "Request",
+      askIntro: ask.study ? "Leave your name and email, and I'll reply with the code for " + ask.study + "." : "Leave your name and email, and I'll reply with access to the case studies.",
+      askError: ask.error,
+      askDoneTitle: { sent: "Request sent", failed: "That didn't send" }[ask.step] || "One more step",
+      askDoneText: { sent: "Thank you. I'll reply to you by email.", failed: "You can send it from your own email instead. The request is already written." }[ask.step] || "Your email opens with the request written and my address filled in. Press Send there and I'll reply.",
+      askGmail: ask.links.gmail,
+      askOutlook: ask.links.outlook,
+      askApp: ask.links.app,
+      askAddress: this.askAddress(),
+      onAsk: (e) => { e.preventDefault(); this.openAsk(""); },
+      onAskClose: () => this.closeAsk(),
+      onAskBackdrop: (e) => { if (e.target === e.currentTarget && e.clientX) { const r = e.currentTarget.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) this.closeAsk(); } },
+      onAskSubmit: (e) => {
+        e.preventDefault();
+        const f = new FormData(e.currentTarget);
+        const name = String(f.get("name") || "").trim();
+        const email = String(f.get("email") || "").trim();
+        if (!name || !email) { this.setState((st) => ({ ask: { ...st.ask, error: "Please add your name and email." } })); return; }
+        this.sendAsk(name, email, String(f.get("_honey") || ""));
+      },
       domains: this._domains || [],
-      introAudio: (window.INTRO_AUDIO || "audio/intro.wav"),
+      introAudio: (window.INTRO_AUDIO || "audio/welcome.mp3"),
       showIntro: !this.state.entered,
       introPlayingStr: this.state.introPlaying ? "true" : "false",
-      soundLabel: this.state.introPlaying ? "Pause intro" : "Play intro",
+      soundLabel: this.state.introPlaying ? "Pause sound" : "Play sound",
       onToggleIntro: () => { if (window.__akIntro) window.__akIntro.toggle(); },
       introLeaving: this.state.leaving ? "yes" : "no",
       onEnter: () => {
@@ -1119,7 +1298,6 @@ class Component extends DCLogic {
       },
       rhythm: this.props.rhythm || "editorial",
       coverTreatment: this.props.coverTreatment || "bleed",
-      showSupplyChain: SHOW_SUPPLY_CHAIN,
       showNow: this.props.showNow !== false
     };
   }
