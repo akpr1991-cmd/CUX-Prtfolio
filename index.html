@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><script src="./_runtime/open-from-disk.js" data-key="48031b45-fd76-4fde-a865-e8f2bb9aab66"></script>
+<head><script src="./_runtime/open-from-disk.js" data-key="08602303-5d0f-47bb-a0e3-bf3ae851e044"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
@@ -973,6 +973,22 @@ class Component extends DCLogic {
     this.applyAccent();
     this.armCursor();
     if (this.props.revealMotion !== false) this.arm();
+    this.goToHash();
+  }
+
+  // The sections are drawn after the page loads, so a link such as index.html#work
+  // has nothing to land on at first. Hold the section in place until the page settles.
+  goToHash() {
+    const id = (location.hash || "").slice(1);
+    if (!id || id === "top") return;
+    const until = Date.now() + 2000;
+    const stop = () => { clearInterval(this._hash); ["wheel", "touchstart", "keydown", "mousedown"].forEach((e) => removeEventListener(e, stop)); };
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach((e) => addEventListener(e, stop, { passive: true }));
+    this._hash = setInterval(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "instant", block: "start" });
+      if (Date.now() > until) stop();
+    }, 100);
   }
 
   armCursor() {
@@ -1092,7 +1108,7 @@ class Component extends DCLogic {
     document.querySelectorAll("[data-reveal]:not(.is-in)").forEach((el) => this.io.observe(el));
   }
 
-  componentWillUnmount() { if (this.io) this.io.disconnect(); if (this._cases) this._cases.disconnect(); clearTimeout(this.fallback); if (this._curOff) this._curOff(); }
+  componentWillUnmount() { clearInterval(this._hash); if (this.io) this.io.disconnect(); if (this._cases) this._cases.disconnect(); clearTimeout(this.fallback); if (this._curOff) this._curOff(); }
 
   async sha256(text) {
     const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
