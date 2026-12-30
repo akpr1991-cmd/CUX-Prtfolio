@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="../_runtime/open-from-disk.js" data-key="680e49bd-c209-415d-959b-aefb72903d3c"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vessel Management Portal: a UX case study · Ashish Kapoor</title>
+<meta name="description" content="How shipowners got one place to see every vessel, and only the vessels meant for them. A UX case study by Ashish Kapoor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root { --night:#070c1a; --ink:#0d1a2b; --soft:#4c5a6b; --quiet:#66758a; --line:#dde3ea; --panel:#eef2f5; --navy:#003865; --teal:#007d80; --red:#c43838; }
+  *, *::before, *::after { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:#fff; color:var(--ink); font:400 18px/1.65 "Inter",system-ui,sans-serif; }
+  img { display:block; width:100%; height:auto; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, table { margin:0; }
+  ul, ol { padding:0; list-style:none; }
+  h1, h2, h3 { font-weight:600; letter-spacing:-.03em; line-height:1.12; text-wrap:balance; }
+  a { color:var(--teal); text-underline-offset:3px; }
+  :focus-visible { outline:3px solid #12a5a8; outline-offset:3px; border-radius:4px; }
+  .skip { position:absolute; left:-999px; } .skip:focus { left:16px; top:16px; z-index:9; background:#fff; padding:10px 16px; }
+
+  .back { position:fixed; z-index:5; top:18px; left:max(24px,calc(50% - 560px)); display:flex; align-items:center; gap:8px; min-height:44px; padding:8px 20px 8px 16px; border-radius:99px; background:#fff; color:var(--ink); font-size:15px; font-weight:600; line-height:1.4; text-decoration:none; box-shadow:0 6px 28px rgba(7,12,26,.16); } .back:hover { background:#d9ecf2; }
+
+  .hero { background:var(--night); color:#e9e9ed; padding:150px 32px 0; overflow:hidden; }
+  .hero > * { max-width:1120px; margin-inline:auto; }
+  .hero .name { color:#8fd6e6; font-weight:500; }
+  .hero h1 { font-size:clamp(38px,6.2vw,76px); max-width:15ch; margin:14px 0 22px; margin-inline:0; }
+  .hero .lede { max-width:56ch; margin:0; font-size:20px; line-height:1.55; color:#b9c0d4; }
+  .facts { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; padding:44px 0 52px; }
+  .facts dt { font-size:14px; color:#9aa3bd; } .facts dd { font-size:17px; font-weight:500; line-height:1.4; }
+  .stage { position:relative; padding:0 6% 0 0; } .stage .desk { border-radius:14px 14px 0 0; box-shadow:0 -10px 90px rgba(18,120,170,.35); }
+  .stage .phone { position:absolute; right:0; bottom:-60px; width:21%; }
+  .phone { border-radius:clamp(16px,2.6vw,30px); border:clamp(4px,.6vw,7px) solid #101522; overflow:hidden; box-shadow:0 18px 50px rgba(7,12,26,.35); background:#fff; }
+
+  .page { display:grid; grid-template-columns:210px minmax(0,820px); gap:80px; justify-content:center; padding:0 32px; }
+  .side { position:sticky; top:90px; align-self:start; padding:90px 0 40px; }
+  .side a { display:block; padding:6px 0 6px 16px; border-left:2px solid var(--line); font-size:15px; line-height:1.4; color:var(--quiet); text-decoration:none; }
+  .side a:hover { color:var(--ink); } .side a[aria-current] { color:var(--ink); font-weight:600; border-color:var(--teal); }
+  main > section { padding-top:110px; scroll-margin-top:0; }
+  .tag { font-size:16px; font-weight:500; color:var(--quiet); margin-bottom:8px; }
+  h2 { font-size:clamp(30px,4vw,44px); margin-bottom:24px; }
+  h3 { font-size:21px; letter-spacing:-.02em; line-height:1.3; margin-bottom:8px; }
+  main p { max-width:66ch; color:var(--soft); } main p + p { margin-top:18px; }
+  main p.lead { font-size:22px; line-height:1.5; color:var(--ink); }
+  .note { font-size:16px; }
+  figure { margin:40px 0 0; } figcaption { margin-top:12px; font-size:15px; line-height:1.5; color:var(--quiet); max-width:66ch; }
+  .frame { background:var(--panel); border-radius:18px; padding:clamp(12px,3.4vw,34px); } .frame img { border-radius:8px; box-shadow:0 8px 30px rgba(7,12,26,.12); }
+  .frame.flush { padding:0; overflow:hidden; } .frame.flush img { border-radius:0; box-shadow:none; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:36px; margin-top:40px; } .two p { font-size:17px; line-height:1.55; }
+  .three { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:40px; } .three p { font-size:16px; line-height:1.55; }
+  .two h3.big { font-size:26px; }
+  .mods { display:flex; flex-wrap:wrap; gap:8px; margin-top:28px; } .mods li { padding:6px 14px; border-radius:99px; background:var(--panel); font-size:16px; }
+
+  .webs { display:grid; grid-template-columns:1fr 1fr; gap:20px; } .webs svg { display:block; width:100%; height:auto; background:#fff; border-radius:10px; } .webs p { margin-top:12px; font-size:16px; line-height:1.5; }
+  .changes { margin-top:44px; border-top:1px solid var(--line); } .changes li { display:grid; grid-template-columns:1fr 1.25fr; gap:28px; padding:20px 0; border-bottom:1px solid var(--line); } .changes b { font-weight:600; line-height:1.45; } .changes span { color:var(--soft); font-size:17px; line-height:1.55; }
+
+  .try { margin-top:44px; border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+  .try-top { padding:24px 28px; background:var(--navy); color:#fff; } .try-top p { color:#c4d6e6; font-size:16px; } .try-top h3 { margin-bottom:4px; }
+  .roles { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  .roles button { font-family:inherit; font-size:16px; font-weight:500; line-height:1.3; padding:11px 18px; border-radius:99px; border:1px solid #6f95b5; background:transparent; color:#fff; cursor:pointer; } .roles button[aria-pressed=true] { background:#fff; border-color:#fff; color:var(--navy); }
+  .rights { width:100%; border-collapse:collapse; } .rights th, .rights td { text-align:left; padding:12px 28px; font-size:16px; line-height:1.4; border-top:1px solid var(--line); font-weight:400; } .rights td { width:42%; font-weight:600; }
+  .rights td::before { content:""; display:inline-block; width:11px; height:11px; margin-right:10px; border-radius:50%; background:currentColor; } .rights .r { color:var(--teal); } .rights .w { color:var(--navy); } .rights .w::before { border-radius:3px; } .rights .d { color:var(--red); } .rights .d::before { background:none; border:2.5px solid currentColor; }
+
+  .doors { margin-top:40px; border-top:1px solid var(--line); } .doors li { display:grid; grid-template-columns:220px 1fr; gap:24px; padding:18px 0; border-bottom:1px solid var(--line); } .doors b { font-weight:600; } .doors span { color:var(--soft); }
+  .phones { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(12px,3vw,30px); padding:clamp(16px,4vw,44px); background:var(--panel); border-radius:18px; } .phones .phone { border-width:clamp(3px,.6vw,6px); }
+  .end { margin-top:120px; background:var(--night); color:#e9e9ed; padding:80px 32px; } .end > div { max-width:1110px; margin:auto; display:flex; flex-wrap:wrap; gap:28px; align-items:end; justify-content:space-between; } .end h2 { max-width:18ch; margin:0; } .end a { display:inline-block; padding:13px 24px; border-radius:99px; background:#fff; color:var(--ink); font-weight:600; font-size:16px; text-decoration:none; } .end a + a { background:none; color:#fff; box-shadow:inset 0 0 0 1px #566; margin-left:8px; }
+
+  @media (max-width:1020px) { .page { grid-template-columns:minmax(0,820px); } .side { display:none; } }
+  @media (max-width:680px) {
+    body { font-size:17px; } .hero { padding:110px 20px 0; } .hero .lede { font-size:18px; } .facts { grid-template-columns:1fr 1fr; } .page { padding:0 20px; } main > section { padding-top:80px; }
+    .stage { padding-right:0; } .stage .phone { right:12px; width:27%; bottom:-24px; }
+    .two, .three, .changes li, .doors li { grid-template-columns:1fr; } .changes li, .doors li { gap:4px; } .webs { grid-template-columns:1fr; } .phones { grid-template-columns:1fr 1fr; }
+    .rights th, .rights td { padding-inline:18px; } .try-top { padding:22px 18px; } main p.lead { font-size:20px; }
+    .wide { overflow-x:auto; } .wide img { min-width:640px; }
+    .back { top:12px; left:16px; } .end a + a { margin:0; } .end a { margin-bottom:8px; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  blockquote { margin:36px 0 0; padding-left:24px; border-left:3px solid var(--teal); font-size:clamp(22px,2.6vw,28px); font-weight:500; line-height:1.35; letter-spacing:-.02em; max-width:30ch; } blockquote footer { margin-top:12px; font-size:16px; font-weight:400; letter-spacing:0; color:var(--quiet); }
+  .nums { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:36px; } .nums div { display:flex; flex-direction:column-reverse; justify-content:flex-end; } .nums dt { font-size:16px; line-height:1.4; color:var(--soft); } .nums dd { margin:0 0 4px; font-size:44px; font-weight:600; letter-spacing:-.04em; line-height:1.15; }
+  .bars { margin:24px 0 0; padding:0; list-style:none; display:grid; gap:16px; } .bars li { font-size:17px; line-height:1.4; } .bars span { float:right; font-weight:600; font-variant-numeric:tabular-nums; } .bars i { display:block; height:10px; margin-top:8px; border-radius:5px; background:linear-gradient(90deg,var(--teal) var(--v),var(--line) var(--v)); }
+  .scroll { overflow-x:auto; margin-top:32px; } .res { width:100%; min-width:540px; border-collapse:collapse; font-size:17px; } .res th, .res td { text-align:left; padding:18px 16px 18px 0; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; } .res thead th { padding-block:10px; font-size:15px; font-weight:400; color:var(--quiet); } .res tbody th { font-weight:500; line-height:1.4; } .res td:last-child { font-size:24px; font-weight:600; letter-spacing:-.02em; color:var(--teal); }
+  @media (max-width:680px) { .nums { grid-template-columns:1fr 1fr; } }
+  .proto { margin-top:36px; } .proto, .wideout { width:calc(100% + clamp(0px, (100vw - 1174px) / 2 - 24px, 180px)); }
+  .hero .go { display:inline-flex; align-items:center; min-height:46px; margin-top:28px; padding:10px 22px; border-radius:99px; background:#fff; color:var(--ink); font-size:16px; font-weight:600; text-decoration:none; } .hero .go:hover { background:#d9ecf2; }
+  .map { margin-top:40px; padding:clamp(16px,3.4vw,34px); border-radius:18px; background:var(--panel); } .map ul { margin:0; padding:0; list-style:none; }
+  .map .root, .map .sel { position:relative; margin:0 auto; border-radius:12px; text-align:center; line-height:1.35; } .map .root { width:min(260px,100%); padding:14px 18px; background:var(--navy); color:#fff; } .map .sel { margin-top:26px; padding:13px 18px; background:#fff; border:2px solid var(--teal); }
+  .map .root span, .map .sel span, .map .adm p span { display:block; font-size:15px; } .map .root span { color:#c4d6e6; } .map .sel span, .map .adm p span { color:var(--soft); } .map b { font-weight:600; }
+  .map .root::after, .map .sel::after { content:""; position:absolute; left:50%; top:100%; width:2px; height:26px; background:#9fb0c0; } .map .sel::after { top:calc(100% + 2px); height:22px; }
+  .map .areas { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:24px; } .map .areas > li { padding:16px 18px; border-radius:12px; background:#fff; line-height:1.4; } .map .areas > li > b { display:block; margin-bottom:8px; font-size:17px; } .map .areas ul li { padding:3px 0; font-size:15px; color:var(--soft); }
+  .map .adm { margin-top:28px; padding-top:24px; border-top:2px dashed #b4c1ce; } .map .adm p { margin:0; line-height:1.35; color:var(--ink); } .map .adm .areas { grid-template-columns:1fr 1fr; margin-top:16px; }
+  .flow { overflow-x:auto; padding:clamp(14px,2.4vw,26px); border-radius:18px; background:var(--panel); } .flow svg { display:block; width:100%; min-width:820px; height:auto; font:500 15px "Inter",sans-serif; }
+  .flow text { text-anchor:middle; fill:var(--ink); } .flow .b { fill:#fff; stroke:#aab6c3; stroke-width:1.5; } .flow .d { fill:#fff; stroke:var(--navy); stroke-width:1.8; } .flow .k { fill:var(--navy); } .flow .kt { fill:#fff; } .flow .e { fill:var(--teal); } .flow .et { fill:#fff; } .flow .l { fill:none; stroke:#66758a; stroke-width:1.8; } .flow .yn { font-size:14px; font-weight:600; fill:var(--soft); } .flow .lane { text-anchor:start; font-size:16px; font-weight:600; }
+  @media (max-width:680px) { .map .areas { grid-template-columns:1fr 1fr; gap:8px; } .map .areas > li { padding:13px 14px; } }
+  @media (max-width:420px) { .map .areas, .map .adm .areas { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#start">Skip to the case study</a>
+<a class="back" href="../index.html#work" data-home><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 9H3M8 4 3 9l5 5"/></svg>Back to homepage</a>
+
+<header class="hero">
+  <div>
+    <p class="name">Vessel Management Portal</p>
+    <h1>One window onto every vessel</h1>
+    <p class="lede">Shipowners had to chase five different teams to answer one question: how is my vessel doing? This portal brings position, performance, cost, crew and compliance together, and shows each person only the ships that are theirs to see.</p>
+    <a class="go" href="#prototype">Try the clickable prototype</a>
+  </div>
+  <dl class="facts">
+    <div><dt>My role</dt><dd>Senior UX Designer</dd></div>
+    <div><dt>Worked with</dt><dd>Business teams in Hong Kong</dd></div>
+    <div><dt>Timeline</dt><dd>2021, 9 months from discovery to v1</dd></div>
+    <div><dt>Team</dt><dd>2 design, 6 engineering, 1 PM</dd></div>
+  </dl>
+  <div class="stage">
+    <img class="desk" src="../images/client-portal/fleet-map.webp" width="2000" height="1250" alt="Portal home screen: a world map with the owner's ships, and a side panel with fleet KPIs and crew information">
+    <div class="phone"><img src="../images/client-portal/m-vessel.webp" width="640" height="1396" alt="The same portal on a phone, showing one ship's speed, fuel use and crew"></div>
+  </div>
+</header>
+
+<div class="page">
+<nav class="side" aria-label="Chapters">
+  <a href="#start">Getting started</a><a href="#problem">The problem</a><a href="#role">My role</a><a href="#research">Research</a><a href="#ia">Information architecture</a><a href="#flow">User flow</a><a href="#layout">Finding the layout</a><a href="#prototype">Clickable prototype</a><a href="#portal">Inside the portal</a><a href="#challenge">The harder question</a><a href="#model">Finding the model</a><a href="#paper">Paper first</a><a href="#review">The review</a><a href="#options">Three options</a><a href="#solution">The solution</a><a href="#mobile">On mobile</a><a href="#system">Keeping it consistent</a><a href="#results">Results</a><a href="#learnings">Learnings</a>
+</nav>
+<main>
+  <section id="start">
+    <p class="note">The client is confidential. These are my real designs, with company, ship and crew names, photos and logos replaced, and sample figures in the screens.</p>
+    <p class="tag" style="margin-top:64px">Getting started</p>
+    <h2>Someone else runs your ship</h2>
+    <p class="lead">Many shipowners don't run their own ships. A ship manager hires the crew, keeps the vessel maintained and certified, and reports back on what it all costs.</p>
+    <p style="margin-top:18px">So the owner has a very expensive asset at sea and depends on another company to know how it is doing. Where is it? Who is on board? Are we over budget? Is any certificate about to expire?</p>
+    <p>My client, a large ship manager, wanted to answer those questions in one portal, updated daily. Owners would log in and find the whole life of a ship in one place.</p>
+  </section>
+
+  <section id="problem">
+    <p class="tag">The problem</p>
+    <h2>Owners saw their own fleet through email attachments</h2>
+    <p>The ship manager had all the answers. But they reached the owner as reports in an inbox, spread across five teams.</p>
+    <blockquote>“I get eleven reports a month and still can't tell you which of my ships is about to cost me money.”<footer>Fleet director at a shipowner</footer></blockquote>
+    <div class="three">
+      <div><h3>Data arrives, insight doesn't</h3><p>PDFs and spreadsheets gave no way to compare a vessel with the fleet or with last month.</p></div>
+      <div><h3>Every answer needed a person</h3><p>Routine questions about the next port, a crew change or open defects went through account managers by email.</p></div>
+      <div><h3>Six systems, six vocabularies</h3><p>The same vessel had different names, codes and cost categories, depending on the system.</p></div>
+    </div>
+  </section>
+
+  <section id="role">
+    <p class="tag">My role</p>
+    <h2>Senior UX Designer, working with Hong Kong</h2>
+    <p>I worked with the client's business teams in Hong Kong. The portal already had an early design from 2020. I picked it up, reworked the client-facing screens, and designed how people, roles and permissions would work underneath.</p>
+    <p>I covered the full path: understanding the access model, sketching, wireframes, detailed web and mobile screens, and the component guide for the build.</p>
+  </section>
+
+  <section id="research">
+    <p class="tag">Research</p>
+    <h2>Owners think in vessels, not modules</h2>
+    <p>We interviewed clients, shadowed the internal teams, and went through the questions people were sending to support.</p>
+    <dl class="nums">
+      <div><dt>client interviews</dt><dd>18</dd></div>
+      <div><dt>days shadowing internal teams</dt><dd>9</dd></div>
+      <div><dt>support tickets coded</dt><dd>240</dd></div>
+      <div><dt>usability sessions</dt><dd>7</dd></div>
+    </dl>
+    <h3 style="margin-top:64px;font-size:26px">What owners asked for, by mention</h3>
+    <ul class="bars">
+      <li>Live position and voyage status <span>92%</span><i style="--v:92%"></i></li>
+      <li>Cost against budget, by vessel <span>86%</span><i style="--v:86%"></i></li>
+      <li>Inspection and defect status <span>71%</span><i style="--v:71%"></i></li>
+      <li>Crew changes and retention <span>64%</span><i style="--v:64%"></i></li>
+      <li>Benchmarking against the fleet <span>48%</span><i style="--v:48%"></i></li>
+    </ul>
+    <h3 style="margin-top:64px;font-size:26px">Three things we took into the design</h3>
+    <div class="three">
+      <div><h3>The map is the index</h3><p>Every path into detail starts from a ship on a chart.</p></div>
+      <div><h3>A number without a baseline is noise</h3><p>Every KPI had to carry its comparison: fleet average, last month or budget.</p></div>
+      <div><h3>Trust needs a timestamp</h3><p>Owners accepted daily data once every panel said exactly when it was last updated.</p></div>
+    </div>
+  </section>
+
+  <section id="ia">
+    <p class="tag">Information architecture</p>
+    <h2>One ship at the top, nine areas below</h2>
+    <p>Research said owners think in vessels, so the ship sits above everything else. Choose it once and the areas below follow it. Nothing is more than two levels down.</p>
+    <div class="map wideout" role="group" aria-label="Site map of the portal">
+      <div class="root"><b>Fleet map</b><span>Where everyone starts</span></div>
+      <div class="sel"><b>Ship selector</b><span>The areas below follow this choice</span></div>
+      <ul class="areas">
+        <li><b>Location and navigation</b><ul><li>Fleet map</li><li>Ship panel and voyage</li><li>Main contacts</li></ul></li>
+        <li><b>Crew</b><ul><li>Timeline</li><li>List</li><li>Crew details</li></ul></li>
+        <li><b>Financials</b><ul><li>Dashboard</li><li>OPEX report</li><li>OPEX fleet</li><li>Other reports</li></ul></li>
+        <li><b>KPIs</b><ul><li>Quality and safety</li><li>Environmental</li><li>Commercial</li><li>Ship management</li><li>Vetting</li></ul></li>
+        <li><b>Certificates</b><ul><li>My certificates</li><li>All certificates</li></ul></li>
+        <li><b>Reports</b><ul><li>External inspections</li><li>Internal inspections</li><li>Gallery</li><li>Claims</li><li>Commercial</li><li>Other reports</li></ul></li>
+        <li><b>Documents</b><ul><li>Meeting minutes</li><li>Quarterly, half-yearly and annual meetings</li></ul></li>
+        <li><b>Drawings</b><ul><li>Shipyard drawings by part</li></ul></li>
+        <li><b>Resources</b><ul><li>Publications</li><li>Technical papers</li></ul></li>
+      </ul>
+      <div class="adm"><p><b>Administrator settings</b><span>Only for people who manage access</span></p>
+      <ul class="areas">
+        <li><b>User management</b><ul><li>Users</li><li>Vessels</li><li>KPIs</li><li>Settings</li><li>Features</li></ul></li>
+        <li><b>Roles and permissions</b><ul><li>Roles</li><li>Rights for each area</li></ul></li>
+      </ul></div>
+    </div>
+    <h3 style="margin-top:64px;font-size:26px">What this structure decides</h3>
+    <ul class="changes" style="margin-top:20px">
+      <li><b>Ship first, area second</b><span>Owners ask about a ship, not about a module. Switching area never loses the ship.</span></li>
+      <li><b>One fixed menu</b><span>The same nine icons sit on the left of every screen, in the same order.</span></li>
+      <li><b>Admin work lives apart</b><span>Managing people has its own space, so it never gets in the way of reading about a ship.</span></li>
+    </ul>
+  </section>
+
+  <section id="flow">
+    <p class="tag">User flow</p>
+    <h2>From signing in to an answer</h2>
+    <p>An owner arrives with a question. The flow takes them from the front door to the answer, and only asks for an extra step when it applies to that person.</p>
+    <figure class="wideout"><div class="flow" tabindex="0" role="region" aria-label="User flow for an owner"><svg viewBox="0 0 1020 520" role="img" aria-label="Flow for an owner. Open the portal. With a company account, use single sign-on, otherwise email and password. The first time, set up a second check. With more than one owner, choose the organisation. Then the fleet map, choose a ship, and the ship panel. From there: crew, timeline or list, one person’s contract; financials, OPEX report, the cost behind the number; or certificates, star the important ones, My Certificates."><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#66758a"/></marker></defs><path class="l" d="M136 104H165" marker-end="url(#ar)"/><path class="l" d="M313 104H351" marker-end="url(#ar)"/><path class="l" d="M239 154V189" marker-end="url(#ar)"/><path class="l" d="M485 104H526" marker-end="url(#ar)"/><path class="l" d="M309 216H505V104"/><path class="l" d="M674 104H741" marker-end="url(#ar)"/><path class="l" d="M600 154V189" marker-end="url(#ar)"/><path class="l" d="M667 216H708V104"/><path class="l" d="M815 154V189" marker-end="url(#ar)"/><path class="l" d="M889 104H1000V282H78V380" marker-end="url(#ar)"/><path class="l" d="M815 243V282"/><text class="yn" x="332" y="95">Yes</text><text class="yn" x="258" y="176">No</text><text class="yn" x="619" y="176">Yes</text><text class="yn" x="695" y="95">No</text><text class="yn" x="835" y="176">Yes</text><text class="yn" x="908" y="95">No</text><text class="lane" x="20" y="34">Getting in</text><rect class="k" x="20" y="77" width="116" height="54" rx="10"/><text class="kt" x="78" y="100.5">Open</text><text class="kt" x="78" y="118.5">the portal</text><path class="d" d="M165 104L239 54L313 104L239 154Z"/><text class="bt" x="239" y="100.5">Company</text><text class="bt" x="239" y="118.5">account?</text><rect class="b" x="353" y="77" width="132" height="54" rx="10"/><text class="bt" x="419" y="100.5">Single</text><text class="bt" x="419" y="118.5">sign-on</text><rect class="b" x="169" y="189" width="140" height="54" rx="10"/><text class="bt" x="239" y="212.5">Email and</text><text class="bt" x="239" y="230.5">password</text><path class="d" d="M526 104L600 54L674 104L600 154Z"/><text class="bt" x="600" y="100.5">First</text><text class="bt" x="600" y="118.5">time?</text><rect class="b" x="533" y="189" width="134" height="54" rx="10"/><text class="bt" x="600" y="212.5">Set up the</text><text class="bt" x="600" y="230.5">second check</text><path class="d" d="M741 104L815 54L889 104L815 154Z"/><text class="bt" x="815" y="100.5">More than</text><text class="bt" x="815" y="118.5">one owner?</text><rect class="b" x="745" y="189" width="140" height="54" rx="10"/><text class="bt" x="815" y="212.5">Choose the</text><text class="bt" x="815" y="230.5">organisation</text><path class="l" d="M136 410H165" marker-end="url(#ar)"/><path class="l" d="M299 410H331" marker-end="url(#ar)"/><path class="l" d="M467 410H510" marker-end="url(#ar)"/><path class="l" d="M488 410V342H510" marker-end="url(#ar)"/><path class="l" d="M488 410V478H510" marker-end="url(#ar)"/><path class="l" d="M644 342H686" marker-end="url(#ar)"/><path class="l" d="M644 410H686" marker-end="url(#ar)"/><path class="l" d="M644 478H686" marker-end="url(#ar)"/><path class="l" d="M820 342H862" marker-end="url(#ar)"/><path class="l" d="M820 410H862" marker-end="url(#ar)"/><path class="l" d="M820 478H862" marker-end="url(#ar)"/><rect class="k" x="20" y="383" width="116" height="54" rx="10"/><text class="kt" x="78" y="415.5">Fleet map</text><rect class="b" x="167" y="383" width="132" height="54" rx="10"/><text class="bt" x="233" y="406.5">Choose</text><text class="bt" x="233" y="424.5">a ship</text><rect class="b" x="333" y="383" width="134" height="54" rx="10"/><text class="bt" x="400" y="406.5">Ship panel</text><text class="bt" x="400" y="424.5">KPIs and voyage</text><rect class="b" x="512" y="315" width="132" height="54" rx="10"/><text class="bt" x="578" y="347.5">Crew</text><rect class="b" x="688" y="315" width="132" height="54" rx="10"/><text class="bt" x="754" y="338.5">Timeline</text><text class="bt" x="754" y="356.5">or list</text><rect class="e" x="864" y="315" width="136" height="54" rx="10"/><text class="et" x="932" y="338.5">One person’s</text><text class="et" x="932" y="356.5">contract</text><rect class="b" x="512" y="383" width="132" height="54" rx="10"/><text class="bt" x="578" y="415.5">Financials</text><rect class="b" x="688" y="383" width="132" height="54" rx="10"/><text class="bt" x="754" y="415.5">OPEX report</text><rect class="e" x="864" y="383" width="136" height="54" rx="10"/><text class="et" x="932" y="406.5">The cost behind</text><text class="et" x="932" y="424.5">the number</text><rect class="b" x="512" y="451" width="132" height="54" rx="10"/><text class="bt" x="578" y="483.5">Certificates</text><rect class="b" x="688" y="451" width="132" height="54" rx="10"/><text class="bt" x="754" y="474.5">Star the</text><text class="bt" x="754" y="492.5">important ones</text><rect class="e" x="864" y="451" width="136" height="54" rx="10"/><text class="et" x="932" y="474.5">My</text><text class="et" x="932" y="492.5">Certificates</text></svg></div><figcaption>The owner’s flow. Diamonds are the points where people take different paths. Teal boxes are the answers people came for.</figcaption></figure>
+    <h3 style="margin-top:64px;font-size:26px">Getting in, one step at a time</h3>
+    <ul class="doors">
+      <li><b>Company account</b><span>People with single sign-on use the login they already have.</span></li>
+      <li><b>Email and password</b><span>Everyone else sets their own password from an email link.</span></li>
+      <li><b>Second check</b><span>Two-factor setup is done once, with an authenticator app.</span></li>
+      <li><b>More than one owner</b><span>Third parties choose an organisation first, so two owners' data never share a screen.</span></li>
+    </ul>
+    <figure><div class="frame flush"><img loading="lazy" src="../images/client-portal/choose-org.webp" width="1200" height="783" alt="Choose your organisation screen for an account linked to two owners"></div></figure>
+    <h3 style="margin-top:64px;font-size:26px">The admin’s flow decides what the owner sees</h3>
+    <p>Behind every owner’s view are two short tasks. One sets what a role may do. The other gives a person that role and their ships.</p>
+    <figure class="wideout"><div class="flow" tabindex="0" role="region" aria-label="User flow for an admin"><svg viewBox="0 0 1020 226" role="img" aria-label="Flow for an admin. For a person: user list, add or edit, give one role, tick the ships. For a role: roles, add a role with everything denied, set each area, update. Both lead to that person’s portal, with only these areas and ships."><text class="lane" x="20" y="24">A person</text><text class="lane" x="20" y="142">A role</text><path class="l" d="M136 66H164" marker-end="url(#ar)"/><path class="l" d="M300 66H328" marker-end="url(#ar)"/><path class="l" d="M464 66H492" marker-end="url(#ar)"/><path class="l" d="M628 66H690V106H786" marker-end="url(#ar)"/><path class="l" d="M136 184H164" marker-end="url(#ar)"/><path class="l" d="M300 184H328" marker-end="url(#ar)"/><path class="l" d="M464 184H492" marker-end="url(#ar)"/><path class="l" d="M628 184H690V144H786" marker-end="url(#ar)"/><rect class="k" x="20" y="39" width="116" height="54" rx="10"/><text class="kt" x="78" y="71.5">User list</text><rect class="b" x="166" y="39" width="134" height="54" rx="10"/><text class="bt" x="233" y="71.5">Add or edit</text><rect class="b" x="330" y="39" width="134" height="54" rx="10"/><text class="bt" x="397" y="71.5">Give one role</text><rect class="b" x="494" y="39" width="134" height="54" rx="10"/><text class="bt" x="561" y="71.5">Tick the ships</text><rect class="k" x="20" y="157" width="116" height="54" rx="10"/><text class="kt" x="78" y="189.5">Roles</text><rect class="b" x="166" y="157" width="134" height="54" rx="10"/><text class="bt" x="233" y="180.5">Add a role</text><text class="bt" x="233" y="198.5">all denied</text><rect class="b" x="330" y="157" width="134" height="54" rx="10"/><text class="bt" x="397" y="189.5">Set each area</text><rect class="b" x="494" y="157" width="134" height="54" rx="10"/><text class="bt" x="561" y="189.5">Update</text><rect class="e" x="788" y="89" width="212" height="72" rx="10"/><text class="et" x="894" y="121.5">That person’s portal</text><text class="et" x="894" y="139.5">only these areas and ships</text></svg></div><figcaption>The admin’s flow. Later chapters explain how it got this short.</figcaption></figure>
+  </section>
+
+  <section id="layout">
+    <p class="tag">Finding the layout</p>
+    <h2>The map had to earn its place</h2>
+    <p>It took three rounds to get the first screen right.</p>
+    <ul class="changes">
+      <li><b>Map and list</b><span>The split view tested badly. The list won attention and the map became decoration.</span></li>
+      <li><b>Map and side panel</b><span>Detail moved to a permanent panel on the right, so context never disappears.</span></li>
+      <li><b>The shipped version</b><span>KPI tiles are paired with their baselines, and the side panel became the backbone of the product.</span></li>
+    </ul>
+  </section>
+
+  <section id="prototype">
+    <p class="tag">Clickable prototype</p>
+    <h2>Walk through it yourself</h2>
+    <p>Built from my Figma prototype, from signing in to setting up a role. Watch the short tour, or click anywhere to take over.</p>
+    <div class="proto"><div data-vessel-prototype data-full="vessel-prototype.html"></div></div>
+  </section>
+
+  <section id="portal">
+    <p class="tag">Inside the portal</p>
+    <h2>Pick a ship, and everything follows</h2>
+    <p>The ship selector sits in the same corner of every screen. Choose a vessel once, and the map, crew, costs and documents all follow it.</p>
+    <figure><div class="frame wide"><img loading="lazy" src="../images/client-portal/vessel-selected.webp" width="1800" height="1125" alt="Map with one ship selected, its route drawn, and a side panel with its KPIs and voyage"></div><figcaption>Select a ship and the panel moves from fleet level to that vessel: KPIs, last port, next port, cargo, speed.</figcaption></figure>
+    <h3 style="margin-top:64px;font-size:26px">Crew as time, not as a table</h3>
+    <p>The important question about a crew is who leaves when, and whether someone is ready to take over. A list hides that. So the crew page opens on a timeline in order of rank, where handovers and gaps are easy to see. The full list is one click away.</p>
+    <figure><div class="frame wide"><img loading="lazy" src="../images/client-portal/crew-timeline.webp" width="1800" height="1125" alt="Crew timeline with one row per rank, showing overlaps between outgoing and incoming officers"></div></figure>
+    <h3 style="margin-top:64px;font-size:26px">Costs you can open up</h3>
+    <p>Owners start from budget, actual and variance. If a number looks wrong, they open the category, then the item behind it, without leaving the page.</p>
+    <figure><div class="frame wide"><img loading="lazy" src="../images/client-portal/opex.webp" width="1800" height="1125" alt="Operating cost report with manning costs opened to show wages, overtime and crew travel"></div></figure>
+  </section>
+
+  <section id="challenge">
+    <p class="tag">The harder question</p>
+    <h2>One portal, many owners who must never see each other</h2>
+    <p>Showing owners their ships was half of the job. A portal like this also holds crew records, running costs and inspection findings for many different companies. Showing the wrong ship to the wrong person would break the trust the business depends on.</p>
+    <p>And “the client” was never one person. Three groups needed to get in, each with different limits.</p>
+    <div class="three">
+      <div><h3>The manager's own staff</h3><p>They look after several clients and need to move between them.</p></div>
+      <div><h3>The owner's team</h3><p>An admin, an accountant and a technical director work for the same owner, but do very different jobs.</p></div>
+      <div><h3>Third parties</h3><p>Outside partners, sometimes linked to more than one owner at once.</p></div>
+    </div>
+    <p style="margin-top:44px">That gave the design two goals.</p>
+    <div class="two" style="margin-top:24px">
+      <div><h3 class="big">Show each person the right slice of the fleet</h3><p>The right ships, the right areas, and nothing that hints at the rest.</p></div>
+      <div><h3 class="big">Let an admin run it with confidence</h3><p>Access has to be clear enough that a busy admin can set it, check it and change it alone.</p></div>
+    </div>
+  </section>
+
+  <section id="model">
+    <p class="tag">Finding the model</p>
+    <h2>Permissions are a tangle until you add roles</h2>
+    <p>Before drawing any screen, I mapped how access could work. The obvious way is to give each person their own permissions. It is flexible, and it turns into a web nobody can check.</p>
+    <p>Role-based access puts one step in the middle. You decide once what an accountant may do, then make people accountants.</p>
+    <figure>
+      <div class="frame webs">
+        <div><svg id="web1" viewBox="0 0 340 250" role="img" aria-label="Five users linked directly to five permissions with many crossing lines"></svg><p><b>Person by person.</b> Every change means finding the right line in the web.</p></div>
+        <div><svg id="web2" viewBox="0 0 340 250" role="img" aria-label="Five users linked to three roles, and the roles linked to five permissions"></svg><p><b>Through roles.</b> Change a role once and everyone in it follows.</p></div>
+      </div>
+      <figcaption>Redrawn from my research board. For 100 people and 10 areas, person-by-person access means up to 1,000 decisions. With four roles it is 40, plus one role for each person.</figcaption>
+    </figure>
+    <p style="margin-top:36px">Roles answer <em>what</em> a person can do. They don't answer <em>for which ships</em>. Keeping those two questions apart shaped everything that followed.</p>
+  </section>
+
+  <section id="paper">
+    <p class="tag">Paper first</p>
+    <h2>Three sections in a notebook</h2>
+    <p>My first sketches gave admins three places to work: a list of users, a page for roles and permissions, and a third page to join a user, a role and the context it applied to.</p>
+    <div class="two" style="align-items:start">
+      <figure style="margin:0"><div class="frame flush"><img loading="lazy" src="../images/client-portal/sketch-1.webp" width="1016" height="756" alt="Notebook sketches of a user list and a roles page with their pop-up forms"></div><figcaption>Sketches 1 and 2: users, then roles and permissions.</figcaption></figure>
+      <figure style="margin:0"><div class="frame flush"><img loading="lazy" src="../images/client-portal/sketch-2.webp" width="1120" height="780" alt="Notebook sketch of a page linking users, roles and context with drop-downs"></div><figcaption>Sketch 3: a separate page to connect them.</figcaption></figure>
+    </div>
+    <p style="margin-top:36px">As wireframes it was logical, and heavy. A person could hold several roles, each with its own context, so one name could fill several rows.</p>
+    <figure><div class="frame wide"><img loading="lazy" src="../images/client-portal/multi-roles.webp" width="1600" height="689" alt="Early wireframe: the user John Doe takes up three rows because he has two roles"></div><figcaption>The early wireframe. John Doe needs three rows to explain what he can see.</figcaption></figure>
+  </section>
+
+  <section id="review">
+    <p class="tag">The review</p>
+    <h2>8 April: the page where it got simpler</h2>
+    <p>Then came the review. I went back to my notebook, wrote “After review changes” at the top, and started taking things away.</p>
+    <figure><div class="frame flush"><img loading="lazy" src="../images/client-portal/sketch-notes.webp" width="1700" height="1085" alt="Notebook spread dated 8 April 2021, titled After Review Changes, with a new layout on the left and a list of decisions on the right"></div><figcaption>My notes from that day: the new structure on the left, the decisions on the right.</figcaption></figure>
+    <ul class="changes">
+      <li><b>No multiple roles</b><span>One person, one role. You can tell what someone can do by reading one word.</span></li>
+      <li><b>Context means ships, nothing else</b><span>The vague “context type” and “context value” became a plain list of vessels.</span></li>
+      <li><b>Merge users with user roles</b><span>The third section disappeared. Role and vessels moved into the user list.</span></li>
+      <li><b>Merge roles with permissions</b><span>Choose a role on the left, see its rights on the right, on one screen.</span></li>
+      <li><b>Drag and drop can wait</b><span>It would only earn its place with many more features to arrange.</span></li>
+    </ul>
+    <figure><div class="frame wide"><img loading="lazy" src="../images/client-portal/user-list.webp" width="1800" height="1125" alt="Final user management screen: one row per person with organisation, role, vessels and last access"></div><figcaption>The result: one row per person. Who they are, where they work, what they do, which ships they see.</figcaption></figure>
+  </section>
+
+  <section id="options">
+    <p class="tag">Three options</p>
+    <h2>How do you say “look, but don't touch”?</h2>
+    <p>The hardest control on the screen was the smallest one: how an admin gives or removes a permission. I explored three.</p>
+    <figure><h3>1. A grid of toggles</h3><p>Quick to scan, and the review liked it. But a toggle can only say yes or no. Some people need to read a document without being able to change it.</p><div class="frame wide" style="margin-top:20px"><img loading="lazy" src="../images/client-portal/perm-toggles.webp" width="1400" height="603" alt="Wireframe with roles as rows, features as columns, and a toggle in each cell"></div></figure>
+    <figure><h3>2. Two lists to move features between</h3><p>Good when there are many features. With a short list it hides what a role does <em>not</em> have, and that is what an admin most needs to check.</p><div class="frame wide" style="margin-top:20px"><img loading="lazy" src="../images/client-portal/perm-lists.webp" width="1400" height="739" alt="Wireframe with a list of permissions given to a role beside a list of available features"></div></figure>
+    <figure><h3>3. Read, read and write, or denied</h3><p>Three columns with one choice per row. Every feature has a visible answer, and “denied” is stated in red instead of being left blank. This is the one I took forward.</p><div class="frame wide" style="margin-top:20px"><img loading="lazy" src="../images/client-portal/perm-client.webp" width="1800" height="1131" alt="Final roles screen: a new role can read most of location and navigation, and is denied everything else"></div></figure>
+  </section>
+
+  <section id="solution">
+    <p class="tag">The solution</p>
+    <h2>Two keys to every door</h2>
+    <p>The ship manager holds the first key. For each owner, its admin decides which areas are available at all. The owner's own admin holds the second. They add their people and create roles for their company, but can only hand out what has been switched on for them.</p>
+    <p>The standard roles stay locked for owners, so a well-meant change in one company can't affect another.</p>
+    <div class="try">
+      <div class="try-top"><h3>Try it: what does each role see?</h3><p>Pick a role. These are the settings from my screens.</p>
+        <div class="roles" role="group" aria-label="Choose a role"><button type="button" aria-pressed="true" data-r="admin">Client admin</button><button type="button" aria-pressed="false" data-r="rep">New custom role</button></div></div>
+      <table class="rights"><caption class="skip">Access for the selected role</caption><tbody aria-live="polite"></tbody></table>
+    </div>
+    <h3 style="margin-top:64px;font-size:26px">Then, choose the ships</h3>
+    <p>Role and ships sit side by side in the same form. The admin picks vessels one by one or takes them all, and the organisation is fixed so nobody ends up in the wrong company.</p>
+    <figure><div class="frame"><img loading="lazy" src="../images/client-portal/edit-user.webp" width="1300" height="1217" alt="Edit user form with the vessel list open and four ships ticked"></div></figure>
+    <h3 style="margin-top:64px;font-size:26px">And make mistakes hard to make</h3>
+    <div class="two" style="margin-top:24px">
+      <div><img loading="lazy" style="border-radius:12px" src="../images/client-portal/assigned.webp" width="900" height="450" alt="Pop-up listing the four ships assigned to one user"><p style="margin-top:16px"><b>Check before you change.</b> Open anyone's ship list straight from the table.</p></div>
+      <div><img loading="lazy" style="border-radius:12px;aspect-ratio:2/1;object-fit:cover" src="../images/client-portal/cancel.webp" width="800" height="582" alt="Dialog asking the admin to confirm before losing unsaved changes"><p style="margin-top:16px"><b>Nothing by accident.</b> Update stays off until something changes, and leaving with unsaved work asks first.</p></div>
+    </div>
+  </section>
+
+  <section id="mobile">
+    <p class="tag">On mobile</p>
+    <h2>Same rules, smaller screen</h2>
+    <p>Mobile started on paper too. Wide tables became cards, tabs became a drop-down, and the ship selector kept its place at the top. Admins can manage people and features from a phone as well.</p>
+    <figure><div class="phones">
+      <div class="phone"><img loading="lazy" src="../images/client-portal/m-map.webp" width="640" height="1396" alt="Mobile fleet map"></div>
+      <div class="phone"><img loading="lazy" src="../images/client-portal/m-crew.webp" width="640" height="1396" alt="Mobile crew list as cards"></div>
+      <div class="phone"><img loading="lazy" src="../images/client-portal/m-finance.webp" width="640" height="1396" alt="Mobile cost dashboard"></div>
+      <div class="phone"><img loading="lazy" src="../images/client-portal/m-users.webp" width="640" height="1396" alt="Mobile user management with a card for each person"></div>
+      <div class="phone"><img loading="lazy" src="../images/client-portal/m-features.webp" width="640" height="1396" alt="Mobile screen where an admin switches features on for one owner"></div>
+      <div class="phone" style="background:#89867b"><img loading="lazy" style="height:100%;object-fit:cover;object-position:62% 0" src="../images/client-portal/sketch-mobile.webp" width="784" height="1022" alt="The first notebook sketch of the mobile version"></div>
+    </div><figcaption>The last frame is where it began: the first mobile sketch in my notebook.</figcaption></figure>
+  </section>
+
+  <section id="system">
+    <p class="tag">Keeping it consistent</p>
+    <h2>One set of parts for every screen</h2>
+    <p>The portal grew to 11 modules and more than 70 screens, and small differences add up. A system of 42 components keeps them consistent. I put the shared pieces into a component guide for the build: buttons with exact spacing, drop-downs, tags, tabs, cards, the calendar and their mobile versions. I also checked the layout at 1366, 1440 and 1920 pixels wide.</p>
+    <figure><div class="frame wide"><img loading="lazy" src="../images/client-portal/components.webp" width="1800" height="1644" alt="Part of the component guide: drop-downs, text boxes, tabs, tooltips, calendar and cards"></div></figure>
+    <h3 style="margin-top:64px;font-size:26px">And a way to see if it works</h3>
+    <p>I designed an audit log and a usage view for the manager's team. The log records who opened what and when. The usage view shows which areas people rely on, on which device, and what they say about it.</p>
+    <figure><div class="frame wide"><img loading="lazy" src="../images/client-portal/audit.webp" width="1600" height="1050" alt="Audit log listing each action with the person, organisation, date and context"></div></figure>
+  </section>
+
+  <section id="results">
+    <p class="tag">Results</p>
+    <h2>Six months later, far fewer report requests</h2>
+    <p>Requests to account managers dropped by more than two thirds, and most client accounts were active every week.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Results table"><table class="res">
+      <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After six months</th><th scope="col">Change</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Report requests to account managers</th><td>310 a month</td><td>96 a month</td><td>−69%</td></tr>
+        <tr><th scope="row">Client satisfaction</th><td>3.1 out of 5</td><td>4.6 out of 5</td><td>+48%</td></tr>
+        <tr><th scope="row">Client accounts active each week</th><td>Not available</td><td>83%</td><td>New</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="learnings">
+    <p class="tag">Learnings</p>
+    <h2>What I took from it</h2>
+    <div class="three" style="margin-top:12px">
+      <div><h3>Simplify the rule, then the screen</h3><p>“One person, one role” did more for this product than any layout. It removed a whole section.</p></div>
+      <div><h3>Say no out loud</h3><p>A blank cell makes people wonder. Showing “denied” lets an admin check access in seconds.</p></div>
+      <div><h3>Use the client's words</h3><p>“Context value” was our language. “Vessels” was theirs. The screen got clearer the moment we switched.</p></div>
+    </div>
+  </section>
+</main>
+</div>
+
+<footer class="end"><div><h2>Want to hear the longer version?</h2><p><a href="../index.html#contact" data-home>Say hello</a> <a href="../index.html#work" data-home>See more work</a></p></div></footer>
+
+<script>
+  // Go back to whichever home page the visitor came from
+  if (/\/home-light\.html/.test(document.referrer)) document.querySelectorAll('[data-home]').forEach(function (a) { a.setAttribute('href', a.getAttribute('href').replace('index.html', 'home-light.html')); });
+
+  // Diagrams: people, roles and permissions
+  (function () {
+    var ys = [30, 76, 122, 168, 214];
+    function box(x, y, w, t, f) { return '<rect x="' + x + '" y="' + (y - 14) + '" width="' + w + '" height="28" rx="6" fill="' + f + '"/><text x="' + (x + w / 2) + '" y="' + (y + 4.5) + '" text-anchor="middle" font-size="12.5" font-family="Inter,sans-serif" fill="#0d1a2b">' + t + '</text>'; }
+    function line(x1, y1, x2, y2, c) { var m = (x1 + x2) / 2; return '<path d="M' + x1 + ' ' + y1 + 'C' + m + ' ' + y1 + ' ' + m + ' ' + y2 + ' ' + x2 + ' ' + y2 + '" fill="none" stroke="' + c + '" stroke-width="1.4"/>'; }
+    var a = '', b = '', direct = [[0,1,2,4],[0,1,3],[1,2,3,4],[0,2,3],[1,3,4]], role = [0,1,0,2,1], ry = [60,122,184], rp = [[0,1],[1,2,3],[3,4]];
+    direct.forEach(function (l, i) { l.forEach(function (p) { a += line(76, ys[i], 236, ys[p], '#c43838'); }); });
+    role.forEach(function (r, i) { b += line(76, ys[i], 134, ry[r], '#007d80'); });
+    rp.forEach(function (l, i) { l.forEach(function (p) { b += line(196, ry[i], 240, ys[p], '#007d80'); }); });
+    ys.forEach(function (y, i) { var u = box(12, y, 64, 'Person ' + (i + 1), '#e3e9f0'), p = 'Right ' + (i + 1); a += u + box(236, y, 92, p, '#e3e9f0'); b += u + box(240, y, 88, p, '#e3e9f0'); });
+    ry.forEach(function (y, i) { b += box(134, y, 62, 'Role ' + (i + 1), '#bfe6e4'); });
+    document.getElementById('web1').innerHTML = a; document.getElementById('web2').innerHTML = b;
+  })();
+  // Role viewer
+  (function () {
+    var label = { r: 'Read', w: 'Read and write', d: 'Denied' };
+    var names = ['Location and navigation', 'Crew', 'Certificates', 'Reports', 'Drawings', 'Resources', 'Manage users', 'Manage roles and permissions'];
+    var sets = { admin: 'rrrrwwwd', rep: 'rddddddd' }, body = document.querySelector('.rights tbody'), btns = document.querySelectorAll('.roles button');
+    function show(k) {
+      body.innerHTML = names.map(function (n, i) { var v = sets[k][i], t = label[v]; if (k === 'rep' && i === 0) t = 'Read, except ship particulars'; return '<tr><th scope="row">' + n + '</th><td class="' + v + '">' + t + '</td></tr>'; }).join('');
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.r === k); });
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.r); }); }); show('admin');
+  })();
+  // Chapter marker
+  (function () {
+    var links = [].slice.call(document.querySelectorAll('.side a')), secs = links.map(function (l) { return document.querySelector(l.getAttribute('href')); });
+    function mark() { var i = 0; secs.forEach(function (s, k) { if (s.getBoundingClientRect().top < innerHeight * .4) i = k; }); links.forEach(function (l, k) { k === i ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'); }); }
+    addEventListener('scroll', mark, { passive: true }); mark();
+  })();
+</script>
+<script src="vessel-prototype.js"></script>
+</body>
+</html>
