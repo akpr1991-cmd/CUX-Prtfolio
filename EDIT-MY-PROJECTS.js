@@ -67,8 +67,8 @@ window.CASE_STUDIES = [
     title: "Vessel Management Portal",
     headline: "One window onto every vessel",
     picture: "images/work/vessel.svg",
-    facts: [["Sector", "Maritime"], ["My role", "Lead Product Designer"], ["Result", "4.6/5 client satisfaction"]],
-    summary: "Shipowners had to chase five teams to learn how a vessel was doing. The portal brings position, cost, crew and compliance together.",
+    facts: [["Sector", "Maritime"], ["My role", "Senior UX Designer"], ["Result", "4.6/5 client satisfaction"]],
+    summary: "Shipowners had to chase five teams to learn how a vessel was doing. One portal now brings it together, and shows each person only the ships that are theirs to see.",
     status: "open",
     href: "case-studies/vessel-management-portal.html",
     cover: "case-studies/vessel-management-portal/cover.jpg"
@@ -129,7 +129,8 @@ window.CASE_STUDIES = [
     facts: [["Sector", "Financial services"], ["Method", "Ethnography"], ["Participants", "20 analysts across two studies"]],
     summary: "I observed analysts at work in financial services to understand what they really do. It is one of two ethnographic studies I ran. The other was in HR.",
     color: "#a6e05c",
-    status: "soon"
+    status: "open",
+    href: "case-studies/financial-services-ethnography.html"
   }
 ];
 

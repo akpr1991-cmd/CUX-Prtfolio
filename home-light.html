@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="3255871b-63e5-41ef-803f-3f7a24d3ae94"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashish Kapoor · Lead Product Designer</title>
+<meta name="description" content="Ashish Kapoor is a Lead Product Designer and HFI Certified Experience Architect with 13 years in enterprise UX.">
+<link rel="icon" href="uploads/AkpixelsLogo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root { --night:#070c1a; --ink:#0d1a2b; --soft:#4c5a6b; --quiet:#66758a; --line:#dde3ea; --panel:#eef2f5; --navy:#003865; --teal:#007d80; --red:#c43838; }
+  *, *::before, *::after { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:#fff; color:var(--ink); font:400 18px/1.65 "Inter",system-ui,sans-serif; }
+  img { display:block; max-width:100%; height:auto; }
+  h1, h2, h3, p, ul, ol, dl, dd { margin:0; } ul, ol { padding:0; list-style:none; }
+  h1, h2, h3 { font-weight:600; letter-spacing:-.03em; line-height:1.12; text-wrap:balance; }
+  a { color:var(--teal); text-underline-offset:3px; }
+  button, input { font:inherit; }
+  :focus-visible { outline:3px solid #12a5a8; outline-offset:3px; border-radius:6px; }
+  .skip { position:absolute; left:-999px; } .skip:focus { left:16px; top:16px; z-index:9; background:#fff; padding:10px 16px; }
+
+  .pill { position:fixed; z-index:5; top:18px; left:50%; transform:translateX(-50%); display:flex; gap:4px; padding:6px; border-radius:99px; background:#fff; box-shadow:0 6px 28px rgba(7,12,26,.16); }
+  .pill a { padding:8px 16px; border-radius:99px; font-size:15px; font-weight:500; line-height:1.4; color:var(--ink); text-decoration:none; white-space:nowrap; } .pill a:hover { background:var(--panel); }
+
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:10px 22px; border:0; border-radius:99px; background:var(--navy); color:#fff; font-size:16px; font-weight:600; line-height:1.3; text-decoration:none; cursor:pointer; } .btn:hover { background:#00508f; }
+  .btn.line { background:none; color:var(--ink); box-shadow:inset 0 0 0 1px #aab6c3; } .btn.line:hover { background:var(--panel); }
+  .dark .btn { background:#fff; color:var(--ink); } .dark .btn:hover { background:#d9ecf2; }
+  .dark .btn.line { background:none; color:#e9e9ed; box-shadow:inset 0 0 0 1px #56617f; } .dark .btn.line:hover { background:#16203a; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; }
+
+  .hero { background:var(--night); color:#e9e9ed; padding:120px 32px 0; overflow:hidden; }
+  .hero > * { max-width:1110px; margin-inline:auto; }
+  .intro { display:grid; grid-template-columns:minmax(0,1fr) 370px; gap:40px; align-items:end; }
+  .intro .copy { padding-bottom:64px; }
+  .who { color:#8fd6e6; font-weight:500; line-height:1.5; } .who span { display:block; color:#9aa3bd; font-weight:400; }
+  .hero h1 { font-size:clamp(36px,4.9vw,62px); margin:20px 0 24px; }
+  .hero h1 span { display:block; color:#9aa3bd; }
+  .lede { max-width:52ch; font-size:20px; line-height:1.55; color:#b9c0d4; } .lede b { color:#fff; font-weight:600; }
+  .hero .row { margin-top:32px; }
+  .face { position:relative; align-self:end; }
+  .face .cut { height:480px; overflow:hidden; -webkit-mask:linear-gradient(90deg,transparent,#000 16% 88%,transparent),linear-gradient(#000,#000); -webkit-mask-composite:source-in; mask:linear-gradient(90deg,transparent,#000 16% 88%,transparent); }
+  .face .cut img { width:118%; max-width:none; margin:-54px 0 0 -14%; }
+  .face .badge { position:absolute; right:-6px; top:0; width:104px; filter:drop-shadow(0 6px 18px rgba(0,0,0,.6)); }
+  .facts { display:grid; grid-template-columns:repeat(4,1fr); gap:28px; padding:40px 0 34px; border-top:1px solid #26304b; }
+  .facts div { display:flex; flex-direction:column-reverse; justify-content:flex-end; } .facts dt { font-size:16px; line-height:1.45; color:#b9c0d4; } .facts dd { font-size:44px; font-weight:600; letter-spacing:-.04em; line-height:1.15; margin-bottom:6px; }
+  .domains { display:flex; flex-wrap:wrap; gap:6px 22px; padding-bottom:52px; color:#9aa3bd; font-size:16px; }
+
+  .page { display:grid; grid-template-columns:210px minmax(0,820px); gap:80px; justify-content:center; padding:0 32px; }
+  .side { position:sticky; top:70px; align-self:start; padding:90px 0 30px; }
+  .side a { display:block; padding:6px 0 6px 16px; border-left:2px solid var(--line); font-size:15px; line-height:1.4; color:var(--quiet); text-decoration:none; } .side a.sub { padding-left:30px; font-size:14px; }
+  .side a:hover { color:var(--ink); } .side a[aria-current] { color:var(--ink); font-weight:600; border-color:var(--teal); }
+  main > section { padding-top:110px; }
+  .tag { font-size:16px; font-weight:500; color:var(--quiet); margin-bottom:8px; }
+  h2 { font-size:clamp(30px,4vw,44px); margin-bottom:22px; }
+  main p { max-width:64ch; color:var(--soft); }
+  p.lead { font-size:22px; line-height:1.5; color:var(--ink); }
+
+  .case { margin-top:64px; scroll-margin-top:90px; }
+  .case .name { font-weight:500; color:var(--teal); margin-bottom:6px; }
+  .case h3 { font-size:clamp(26px,3.2vw,36px); }
+  .case .sum { margin-top:14px; }
+  .case .art { margin-top:26px; padding:clamp(12px,3.4vw,34px); background:var(--panel); border-radius:18px; } .case .art img { width:100%; border-radius:12px; } .case .art[data-blur=yes] img { filter:blur(16px); }
+  .case dl { display:flex; flex-wrap:wrap; gap:14px 40px; margin-top:22px; } .case dt { font-size:14px; color:var(--quiet); } .case dd { font-size:16px; font-weight:500; line-height:1.4; }
+  .case .foot { margin-top:22px; } .soon { font-size:16px; font-weight:500; color:var(--quiet); }
+  .rest { display:grid; grid-template-columns:1fr 1fr; gap:64px 36px; margin-top:80px; }
+  .rest .case { margin:0; display:grid; grid-row:span 5; grid-template-rows:subgrid; gap:0; align-content:start; } .rest .case .art { order:-1; margin:0 0 20px; padding:18px; }
+  .rest .case h3 { font-size:24px; line-height:1.2; } .rest .case .sum { font-size:16px; line-height:1.55; } .rest .case dl { gap:12px 24px; } .rest .btn { font-size:15px; padding:9px 18px; min-height:44px; }
+  .code label { display:block; font-size:15px; font-weight:500; margin-bottom:6px; } .code input { width:100%; max-width:280px; }
+  input[type=password], input[type=text], input[type=email] { min-height:46px; padding:9px 14px; border:1px solid #8e9bab; border-radius:10px; background:#fff; color:var(--ink); font-size:16px; }
+  .code .row { margin-top:10px; } .err { display:block; margin-top:8px; font-size:15px; color:var(--red); } .err:empty { display:none; }
+
+  .steps { margin-top:40px; border-top:1px solid var(--line); } .steps li { display:grid; grid-template-columns:56px 1fr 1.35fr; gap:20px; padding:24px 0; border-bottom:1px solid var(--line); } .steps i { font-style:normal; font-weight:600; font-size:22px; line-height:1.3; color:var(--teal); } .steps h3, .grid h3 { font-size:21px; letter-spacing:-.02em; line-height:1.3; } .steps p { font-size:17px; line-height:1.55; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:40px 36px; margin-top:40px; } .grid p { margin-top:8px; font-size:17px; line-height:1.55; }
+  .grid.three { grid-template-columns:repeat(3,1fr); }
+  .grid .k { margin:0 0 4px; font-size:15px; color:var(--quiet); }
+  .play { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; padding:30px 34px; border-radius:18px; background:var(--navy); color:#fff; } .play .k, .play p { color:#c4d6e6; } .play h3 { font-size:28px; }
+  .play .btn { background:#fff; color:var(--ink); } .play .btn:hover { background:#d9ecf2; }
+
+  .end { margin-top:130px; background:var(--night); color:#e9e9ed; padding:90px 32px 40px; } .end > * { max-width:1110px; margin-inline:auto; }
+  .hello { display:grid; grid-template-columns:1.3fr 1fr; gap:60px; align-items:end; } .hello h2 { font-size:clamp(38px,5.4vw,64px); } .hello p { max-width:46ch; color:#b9c0d4; font-size:20px; line-height:1.55; margin-bottom:28px; }
+  .hello li a { display:block; padding:16px 0; border-bottom:1px solid #26304b; color:#e9e9ed; text-decoration:none; overflow-wrap:anywhere; } .hello li a:hover { color:#8fd6e6; }
+  .sign { display:flex; align-items:center; gap:14px; margin-top:80px; font-size:15px; color:#9aa3bd; }
+
+  dialog { width:min(460px,calc(100vw - 32px)); padding:32px; border:0; border-radius:20px; color:var(--ink); box-shadow:0 30px 90px rgba(7,12,26,.4); } dialog::backdrop { background:rgba(7,12,26,.6); }
+  dialog h2 { font-size:28px; margin-bottom:10px; } dialog p { font-size:16px; line-height:1.55; color:var(--soft); margin-bottom:12px; } dialog label { display:block; margin:14px 0 6px; font-size:15px; font-weight:500; } dialog input { width:100%; } dialog .row { margin-top:22px; }
+  [hidden] { display:none !important; }
+
+  @media (max-width:1020px) { .page { grid-template-columns:minmax(0,820px); } .side { display:none; } .intro { grid-template-columns:minmax(0,1fr) 300px; } .face .cut { height:390px; } }
+  @media (max-width:760px) {
+    body { font-size:17px; } .hero { padding:96px 20px 0; } .page { padding:0 20px; } main > section { padding-top:84px; } .lede { font-size:18px; }
+    .intro { grid-template-columns:1fr; gap:0; } .intro .copy { padding-bottom:28px; } .face { width:min(300px,82%); margin:0 auto; } .face .cut { height:330px; } .face .badge { width:84px; }
+    .facts { grid-template-columns:1fr 1fr; } .facts dd { font-size:38px; } .rest, .grid, .grid.three, .hello { grid-template-columns:1fr; } .hello { gap:36px; } .rest .case { display:block; } .rest .case .art { margin:20px 0 0; } p.lead { font-size:20px; }
+    .steps li { grid-template-columns:40px 1fr; gap:6px 12px; } .steps p { grid-column:2; } .play { padding:24px 22px; } .end { padding-inline:20px; }
+    .pill { top:12px; gap:0; } .pill a { padding:8px 11px; font-size:14px; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="pill" aria-label="Primary"><a href="#work">Work</a><a href="#how">How I work</a><a href="#now">Right now</a><a href="#contact">Say hello</a></nav>
+
+<header class="hero dark">
+  <div class="intro">
+    <div class="copy">
+      <p class="who">Lead Product Designer <span>Gurugram, India · Open to conversations</span></p>
+      <h1><span>Hey, I'm Ashish Kapoor.</span> I design enterprise software that people use all day.</h1>
+      <p class="lede"><b>HFI Certified Experience Architect™</b> with 13 years in enterprise UX. I study how people really work, then design simple products around it.</p>
+      <div class="row">
+        <a class="btn" href="#work">View my work</a>
+        <a class="btn line" data-link="resume" href="uploads/Ashish_Kapoor_Resume_2027.pdf" download="Ashish_Kapoor_Resume_2027.pdf">Download my résumé</a>
+        <a class="btn line" data-link="linkedin" href="https://www.linkedin.com/in/ashish-kapoor-18aa5a59/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn line" data-link="email" href="mailto:a.kpr1991@gmail.com" aria-label="Email a.kpr1991@gmail.com">a.k••••@gmail.com</a>
+      </div>
+    </div>
+    <div class="face">
+      <div class="cut"><img src="images/headshot.jpg" width="800" height="1008" alt="Ashish Kapoor"></div>
+      <img class="badge" src="uploads/hfi-cxa-badge.webp" width="320" height="320" alt="HFI CXA badge: Certified Experience Architect, 2023-671">
+    </div>
+  </div>
+  <dl class="facts" aria-label="Impact">
+    <div><dt>growth in active users after a Credit Risk redesign</dt><dd>~30%</dd></div>
+    <div><dt>client RFPs won with my UX strategy and prototypes</dt><dd>4 of 8</dd></div>
+    <div><dt>analysts studied across two ethnographic studies</dt><dd>20</dd></div>
+    <div><dt>designers hired to build the UX team</dt><dd>10+</dd></div>
+  </dl>
+  <ul class="domains" aria-label="Domains"></ul>
+</header>
+
+<div class="page">
+<nav class="side" aria-label="On this page"></nav>
+<main id="main">
+  <section id="work">
+    <p class="tag">The work</p>
+    <h2>Case studies</h2>
+    <p>Some of these case studies are client-confidential and open with an access code. <a href="#contact" data-ask="">Request access</a> and I'll send it to you. The pictures are illustrations, not client screens.</p>
+    <div id="open-cases"></div>
+    <div id="rest-cases" class="rest"></div>
+  </section>
+
+  <section id="how">
+    <p class="tag">How I work</p>
+    <h2>I start in the field</h2>
+    <p class="lead">In two ethnographic studies, one in HR and one in financial services, I studied how 20 analysts really do their work.</p>
+    <ol class="steps">
+      <li><i>1</i><h3>I sit with the work first</h3><p>Shadowing sessions, workflow maps, and the workarounds people have quietly built to survive the current tool.</p></li>
+      <li><i>2</i><h3>Then I frame the decision</h3><p>What is being judged, on what evidence, by whom. Enterprise UX is mostly decision design wearing a table.</p></li>
+      <li><i>3</i><h3>I prototype at real density</h3><p>Ten rows of dummy data proves nothing. I test with the volume and messiness of the real thing.</p></li>
+      <li><i>4</i><h3>Ship, then watch the usage</h3><p>Adoption data decides the next iteration, not the loudest opinion in the review.</p></li>
+    </ol>
+  </section>
+
+  <section id="help">
+    <p class="tag">How I can help</p>
+    <h2>Four things teams usually bring me in for</h2>
+    <div class="grid">
+      <div><h3>Find the real problem before drawing screens</h3><p>I map what people actually do, then redesign around it.</p></div>
+      <div><h3>Make dense, complex interfaces readable</h3><p>The screen tells you what to look at first.</p></div>
+      <div><h3>Design AI features people will trust</h3><p>Sources, confidence and human override, all visible.</p></div>
+      <div><h3>Settle arguments with evidence, not opinions</h3><p>Usability testing, benchmarks and adoption data.</p></div>
+    </div>
+  </section>
+
+  <section id="now">
+    <p class="tag">Right now</p>
+    <h2>Beyond the case studies</h2>
+    <p>My playground for ideas, experiments, and notes.</p>
+    <div class="grid three">
+      <div class="play"><div><p class="k">My playground</p><h3>AI x UX</h3><p>Small experiments. Strange Ideas. Working Prototypes.</p></div><a class="btn" href="playground.html">Open the playground</a></div>
+      <div><p class="k">What I'm exploring</p><h3>AI review patterns</h3><p>Making complex AI workflows feel obvious.</p></div>
+      <div><p class="k">Tools I live in</p><h3>Figma · Lovable · Claude</h3><p>... and whatever helps turn an idea into something testable.</p></div>
+      <div><p class="k">Happy to talk about</p><h3>Enterprise UX x AI trust</h3><p>Making AI feel powerful without making users feel powerless.</p></div>
+    </div>
+  </section>
+</main>
+</div>
+
+<footer class="end dark" id="contact">
+  <div class="hello">
+    <div><h2>Say hello</h2><p>If you're hiring, building something in this space, or want to read a case study, write to me. I answer everything.</p><button class="btn" type="button" data-ask="" aria-haspopup="dialog">Request case study access</button></div>
+    <ul>
+      <li><a data-link="email" href="mailto:a.kpr1991@gmail.com" aria-label="Email a.kpr1991@gmail.com">a.k••••@gmail.com</a></li>
+      <li><a data-link="linkedin" data-text href="https://www.linkedin.com/in/ashish-kapoor-18aa5a59/" target="_blank" rel="noopener">linkedin.com/in/ashish-kapoor-18aa5a59</a></li>
+      <li><a data-link="resume" href="uploads/Ashish_Kapoor_Resume_2027.pdf" download="Ashish_Kapoor_Resume_2027.pdf">Download my résumé</a></li>
+    </ul>
+  </div>
+  <p class="sign"><img src="uploads/AkpixelsLogo-mark.png" alt="AKpixels" width="44" height="44"> © 2027 Ashish Kapoor · AKpixels</p>
+</footer>
+
+<dialog id="ask" aria-labelledby="ask-title">
+  <h2 id="ask-title" tabindex="-1">Request access</h2>
+  <form id="ask-form">
+    <p id="ask-intro"></p>
+    <label for="ask-name">Name</label><input id="ask-name" name="name" type="text" autocomplete="name" required maxlength="100">
+    <label for="ask-email">Email</label><input id="ask-email" name="email" type="email" autocomplete="email" required maxlength="200">
+    <input name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <span class="err" role="alert"></span>
+    <div class="row"><button class="btn" type="submit">Request</button><button class="btn line" type="button" data-close>Cancel</button></div>
+  </form>
+  <div id="ask-done" hidden>
+    <p role="status"></p>
+    <p id="ask-links"><span></span> <a data-via="gmail" target="_blank" rel="noopener">Gmail</a>, <a data-via="outlook" target="_blank" rel="noopener">Outlook</a> or <a data-via="app">your email app</a>. My address is <b></b></p>
+    <div class="row"><button class="btn line" type="button" data-close>Close</button></div>
+  </div>
+</dialog>
+
+<!-- Case studies, links and domains all come from this file -->
+<script src="EDIT-MY-PROJECTS.js"></script>
+<script>
+(function () {
+  var me = window.PROFILE || {}, KEY = 'ak-portfolio-unlocked', unlocked = {};
+  try { unlocked = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  function $(q, r) { return (r || document).querySelector(q); }
+  function all(q, r) { return [].slice.call((r || document).querySelectorAll(q)); }
+  // el('p', { class: 'x' }, 'text', child, ...)
+  function el(tag, props) {
+    var n = document.createElement(tag);
+    Object.keys(props || {}).forEach(function (k) { if (typeof props[k] === 'function') n.addEventListener(k, props[k]); else if (props[k] != null) n.setAttribute(k, props[k]); });
+    [].slice.call(arguments, 2).forEach(function (c) { if (c != null) n.append(c); });
+    return n;
+  }
+
+  // Links and domains
+  all('[data-link]').forEach(function (a) {
+    var v = me[a.dataset.link]; if (!v) return;
+    a.href = a.dataset.link === 'email' ? 'mailto:' + v : v;
+    if (a.dataset.text !== undefined) a.textContent = v.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+    if (a.dataset.link === 'email') { a.setAttribute('aria-label', 'Email ' + v); a.textContent = v.replace(/^(.{3})[^@]*/, '$1••••'); }
+  });
+  (window.DOMAINS || []).forEach(function (d) { $('.domains').append(el('li', {}, d)); });
+
+  // Case studies: open ones are large and come first, the rest share a grid
+  var studies = (window.CASE_STUDIES || []).map(function (s) {
+    var slug = s.slug || String(s.title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return Object.assign({}, s, { slug: slug, status: s.status || (s.passwordHash || s.password ? 'locked' : s.href ? 'open' : 'soon') });
+  });
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(unlocked)); } catch (e) {} }
+  async function sha(t) { var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
+  async function matches(v, s) {
+    var want = String(s.passwordHash || '').toLowerCase();
+    if (!want) return !!s.password && v.toLowerCase() === String(s.password).toLowerCase();
+    return (await sha(v)) === want || (await sha(v.toLowerCase())) === want;
+  }
+  function openLink(s) { return el('a', { class: 'btn', href: s.href, target: '_blank', rel: 'noopener', 'aria-label': 'Open case study: ' + s.title }, 'Open case study'); }
+  function foot(s, box, mode) {
+    box.replaceChildren(); var row = el('div', { class: 'row' });
+    if (s.status === 'soon') { box.append(el('span', { class: 'soon' }, 'Coming soon')); return; }
+    if (s.status === 'open') row.append(openLink(s));
+    else if (unlocked[s.slug]) row.append(openLink(s), el('button', { class: 'btn line', type: 'button', 'aria-label': 'Lock ' + s.title + ' again', click: function () { delete unlocked[s.slug]; save(); foot(s, box); } }, 'Lock'));
+    else if (mode === 'code') {
+      var id = 'code-' + s.slug, err = el('span', { class: 'err', role: 'alert', id: 'err-' + s.slug });
+      var input = el('input', { id: id, type: 'password', autocomplete: 'off', 'aria-describedby': 'err-' + s.slug, input: function () { err.textContent = ''; input.removeAttribute('aria-invalid'); } });
+      box.append(el('form', { class: 'code', submit: async function (e) {
+        e.preventDefault(); var v = input.value.trim();
+        if (v && await matches(v, s)) { unlocked[s.slug] = true; save(); foot(s, box); $('a', box).focus(); if (s.href) window.open(s.href, '_blank', 'noopener'); }
+        else { err.textContent = "That code doesn't match. Try again or request access."; input.setAttribute('aria-invalid', 'true'); input.focus(); }
+      } }, el('label', { for: id }, 'Access code for ' + s.title), input, err, el('div', { class: 'row' }, el('button', { class: 'btn', type: 'submit' }, 'Unlock'), el('button', { class: 'btn line', type: 'button', click: function () { foot(s, box); $('.btn.line', box).focus(); } }, 'Cancel'))));
+      input.focus(); return;
+    } else row.append(el('button', { class: 'btn', type: 'button', 'aria-haspopup': 'dialog', 'aria-label': 'Request access to ' + s.title, click: function () { ask(s.title); } }, 'Request access'), el('button', { class: 'btn line', type: 'button', 'aria-label': 'Enter access code for ' + s.title, click: function () { foot(s, box, 'code'); } }, 'Enter code'));
+    box.append(row);
+  }
+  studies.forEach(function (s) {
+    var facts = (s.facts || []).slice(); if (s.role) facts.push(['My role', s.role]); if (s.result) facts.push(['Result', s.result]);
+    var dl = el('dl'), f = el('div', { class: 'foot' });
+    facts.forEach(function (x) { dl.append(el('div', {}, el('dt', {}, x[0]), el('dd', {}, x[1]))); });
+    var blur = s.status === 'locked' && !unlocked[s.slug] && !s.picture && s.cover ? 'yes' : 'no';
+    foot(s, f);
+    $(s.status === 'open' ? '#open-cases' : '#rest-cases').append(el('article', { class: 'case', id: 'case-' + s.slug, 'aria-labelledby': 'title-' + s.slug },
+      el('div', {}, el('p', { class: 'name' }, s.title), el('h3', { id: 'title-' + s.slug }, s.headline || s.title)), el('p', { class: 'sum' }, s.summary || ''),
+      el('div', { class: 'art', 'data-blur': blur }, el('img', { src: s.picture || s.cover || 'images/work/generic.svg', alt: '', loading: 'lazy', width: 1000, height: 560, style: 'height:auto' })), dl, f));
+  });
+
+  // Side menu, with the section on screen marked
+  var side = $('.side'), marks = [];
+  function entry(id, text, sub) { var a = el('a', { href: '#' + id, class: sub ? 'sub' : null }, text); side.append(a); marks.push([a, document.getElementById(id)]); }
+  entry('work', 'The work');
+  all('.case').forEach(function (c) { entry(c.id, $('.name', c).textContent, true); });
+  entry('how', 'How I work'); entry('help', 'How I can help'); entry('now', 'Right now'); entry('contact', 'Say hello');
+  function mark() { var line = innerHeight * .4, cur = marks[0]; marks.forEach(function (m) { if (m[1].getBoundingClientRect().top < line) cur = m; }); marks.forEach(function (m) { m === cur ? m[0].setAttribute('aria-current', 'true') : m[0].removeAttribute('aria-current'); }); }
+  addEventListener('scroll', mark, { passive: true }); mark();
+  if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView({ behavior: 'instant' }); }
+
+  // Request popup: opens the visitor's own email with the request written
+  var box = $('#ask'), form = $('#ask-form'), done = $('#ask-done'), study = '', to = me.email || 'a.kpr1991@gmail.com';
+  function ask(title) {
+    study = title || ''; form.hidden = false; done.hidden = true; $('.err', form).textContent = ''; $('#ask-title').textContent = 'Request access';
+    $('#ask-intro').textContent = study ? "Leave your name and email, and I'll reply with the code for " + study + '.' : "Leave your name and email, and I'll reply with access to the case studies.";
+    if (!box.open) box.showModal(); $('#ask-name').focus();
+  }
+  all('[data-ask]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); ask(''); }); });
+  all('[data-close]').forEach(function (b) { b.addEventListener('click', function () { box.close(); }); });
+  box.addEventListener('click', function (e) { if (e.target !== box || !e.clientX) return; var r = box.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) box.close(); });
+  function provider(email) {
+    if (matchMedia('(pointer: coarse)').matches) return 'app';
+    var h = email.split('@').pop().toLowerCase();
+    return /^(gmail|googlemail)\.com$/.test(h) ? 'gmail' : /^(outlook|hotmail|live|msn)\./.test(h) ? 'outlook' : /^(yahoo|ymail|rocketmail)\./.test(h) ? 'yahoo' : 'app';
+  }
+  function finish(title, text, lead, links) {
+    form.hidden = true; done.hidden = false; $('#ask-title').textContent = title; $('p', done).textContent = text; var l = $('#ask-links'); l.hidden = !lead;
+    if (lead) { $('span', l).textContent = lead; $('b', l).textContent = to; all('[data-via]', l).forEach(function (a) { a.href = links[a.dataset.via]; }); }
+    $('#ask-title').focus();
+  }
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var d = new FormData(form), name = String(d.get('name') || '').trim(), email = String(d.get('email') || '').trim(), what = study || 'Case studies';
+    if (!name || !email) { $('.err', form).textContent = 'Please add your name and email.'; return; }
+    var subject = 'Case study access: ' + what, T = encodeURIComponent(to), S = encodeURIComponent(subject), B = encodeURIComponent("Hi Ashish,\n\nI'd like access to: " + what + '\n\nName: ' + name + '\nEmail: ' + email);
+    var links = { app: 'mailto:' + to + '?subject=' + S + '&body=' + B, gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=' + T + '&su=' + S + '&body=' + B, outlook: 'https://outlook.live.com/mail/0/deeplink/compose?to=' + T + '&subject=' + S + '&body=' + B, yahoo: 'https://compose.mail.yahoo.com/?to=' + T + '&subject=' + S + '&body=' + B };
+    if (!me.requestUrl) {
+      var via = provider(email); if (via === 'app') location.href = links.app; else window.open(links[via], '_blank', 'noopener');
+      finish('One more step', "Your email opens with the request written and my address filled in. Press Send there and I'll reply.", 'Nothing opened? Try', links); return;
+    }
+    var b = $('[type=submit]', form); b.disabled = true; b.textContent = 'Sending…';
+    try {
+      var res = await fetch(me.requestUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name: name, email: email, 'case study': what, _subject: subject, _template: 'table', _honey: String(d.get('_honey') || '') }) });
+      var reply = await res.json().catch(function () { return {}; });
+      if (!res.ok || String(reply.success) === 'false') throw new Error('not delivered');
+      finish('Request sent', "Thank you. I'll reply to you by email.");
+    } catch (x) { finish("That didn't send", 'You can send it from your own email instead. The request is already written.', 'Open it in', links); }
+    b.disabled = false; b.textContent = 'Request';
+  });
+})();
+</script>
+</body>
+</html>
