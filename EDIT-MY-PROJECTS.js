@@ -50,17 +50,15 @@ window.PROFILE = {
 window.CASE_STUDIES = [
   {
     slug: "global-payments",
-    title: "Global Payments Network",
-    headline: "One place to track product usage and spend",
+    title: "Card Usage and Spend Analytics Platform",
+    headline: "From rarely used reports to one clear view",
     picture: "images/work/payments.svg",
-    facts: [["Sector", "Financial services"], ["My role", "Led UX"], ["Engagement", "6 months"]],
+    facts: [["Sector", "Global payments network"], ["My role", "Led UX"], ["Engagement", "6 months"]],
     org: "Financial services · Payment processing",
-    summary: "An internal portal for a global payments company that shows how its products are used and what is spent.",
-    tags: ["Product usage", "Dashboards", "Enterprise UX"],
-    status: "locked",
-    passwordHash: "60b6fddc14d67cf19aeef809e0d6b146dc783f3cc0a2095d4155ec7265750061",
-    href: "case-studies/global-payments.pdf",
-    cover: "case-studies/global-payments/cover.jpg"
+    summary: "Teams at a global payments company tracked card usage in Excel and Power BI reports that were rarely opened. The new internal platform takes them from the total down to the reason behind it.",
+    tags: ["Card usage", "Data visualization", "Enterprise UX"],
+    status: "open",
+    href: "case-studies/global-payments.html"
   },
   {
     slug: "vessel-management-portal",
